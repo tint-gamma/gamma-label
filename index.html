@@ -2,9 +2,14 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
+<script>
+/* ภาษาของหน้า: ?lang=en|th > ค่าที่ผู้ใช้เลือกไว้ > ไทย ; T('ไทย','English') คืนข้อความตามภาษาที่เลือก */
+(function(){var l='th';try{var q=new URLSearchParams(location.search).get('lang');l=(q==='en'||q==='th')?q:(localStorage.getItem('gamma-lang')||'th');}catch(e){}
+window.LANG=l==='en'?'en':'th';document.documentElement.lang=window.LANG;window.T=function(th,en){return window.LANG==='en'?en:th;};})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Gamma Irradiation | สทน. คลองห้า</title>
-<meta name="description" content="บริการฉายรังสีแกมมาด้วยโคบอลต์-60 สำหรับอาหาร สินค้าเกษตร เครื่องมือแพทย์ และงานวิจัย ฝ่ายฉายรังสีแกมมา สถาบันเทคโนโลยีนิวเคลียร์แห่งชาติ สาขาคลองห้า">
+<title data-en="Gamma Irradiation | TINT Klong 5">Gamma Irradiation | สทน. คลองห้า</title>
+<meta name="description" content="บริการฉายรังสีแกมมาด้วยโคบอลต์-60 สำหรับอาหาร สินค้าเกษตร เครื่องมือแพทย์ และงานวิจัย ฝ่ายฉายรังสีแกมมา สถาบันเทคโนโลยีนิวเคลียร์แห่งชาติ สาขาคลองห้า" data-en-content="Cobalt-60 gamma irradiation for food, agricultural products, medical devices and research — Gamma Irradiation Division, Thailand Institute of Nuclear Technology, Klong 5 Branch">
 <meta name="theme-color" content="#071733">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -84,6 +89,13 @@ p{margin:0}
 .pill-ghost:hover{border-color:#B9C6DB}
 .pill svg{width:18px;height:18px;flex-shrink:0}
 .nav .pill{margin-left:auto;min-height:40px;padding:0 16px;font-size:14px}
+.lang-btn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border:1.5px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:600 14px/1 "Anuphan",sans-serif;cursor:pointer;white-space:nowrap;flex-shrink:0}
+.lang-btn svg{width:17px;height:17px;color:var(--blue)}
+.lang-btn:hover{border-color:#B9C6DB}
+.lang-btn:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.nav .lang-btn{margin-left:auto}
+.nav .lang-btn + .pill{margin-left:0}
+@media (max-width:419px){.nav .lang-btn ~ .menu-btn{margin-left:0}}
 @media (min-width:1000px) and (max-width:1199px){.nav-links a{padding:8px 8px;font-size:14px}}
 .menu-btn{
   width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:#fff;
@@ -604,45 +616,46 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 <!-- NAV -->
 <header class="nav" id="top">
   <div class="wrap">
-    <a class="brand" href="#hero" aria-label="Gamma Irradiation หน้าแรก">
-      <span class="logo" role="img" aria-label="สทน. TINT"></span>
-      <span class="brand-text"><b>Gamma Irradiation</b><small>สทน. สาขาคลองห้า</small></span>
+    <a class="brand" href="#hero" aria-label="Gamma Irradiation หน้าแรก" data-en-aria-label="Gamma Irradiation home">
+      <span class="logo" role="img" aria-label="สทน. TINT" data-en-aria-label="TINT"></span>
+      <span class="brand-text"><b>Gamma Irradiation</b><small data-en="TINT Klong 5 Branch">สทน. สาขาคลองห้า</small></span>
     </a>
-    <nav class="nav-links" aria-label="เมนูหลัก">
-      <a href="#how">หลักการ</a>
-      <a href="#services">บริการ</a>
-      <a href="#dose">ปริมาณรังสี</a>
-      <a href="#process">ขั้นตอน</a>
-      <a href="#safety">ความปลอดภัย</a>
-      <a href="#standards">มาตรฐาน</a>
-      <a href="#faq">คำถาม</a>
+    <nav class="nav-links" aria-label="เมนูหลัก" data-en-aria-label="Main menu">
+      <a href="#how" data-en="How it works">หลักการ</a>
+      <a href="#services" data-en="Services">บริการ</a>
+      <a href="#dose" data-en="Dose">ปริมาณรังสี</a>
+      <a href="#process" data-en="Process">ขั้นตอน</a>
+      <a href="#safety" data-en="Safety">ความปลอดภัย</a>
+      <a href="#standards" data-en="Standards">มาตรฐาน</a>
+      <a href="#faq" data-en="FAQ">คำถาม</a>
     </nav>
-    <a class="pill pill-dark" href="#contact">ติดต่อเรา</a>
-    <button class="menu-btn" type="button" aria-label="เปิดเมนู" aria-expanded="false" aria-controls="mobileMenu"><span></span></button>
+    <button class="lang-btn" id="langBtn" type="button" aria-label="Switch to English" lang="en"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span>EN</span></button>
+    <a class="pill pill-dark" href="#contact" data-en="Contact">ติดต่อเรา</a>
+    <button class="menu-btn" type="button" aria-label="เปิดเมนู" aria-expanded="false" aria-controls="mobileMenu" data-en-aria-label="Open menu"><span></span></button>
   </div>
 </header>
 <div class="mobile-menu" id="mobileMenu">
-  <a href="#how">หลักการทำงาน</a>
-  <a href="#services">บริการ</a>
-  <a href="#dose">ปริมาณรังสีที่ใช้</a>
-  <a href="#pallet">คำนวณกล่องต่อพาเลท</a>
-  <a href="#process">ขั้นตอนการขอใช้บริการ</a>
-  <a href="#safety">ความปลอดภัย</a>
-  <a href="#standards">มาตรฐานและการรับรอง</a>
-  <a href="#gallery">ภาพบรรยากาศ</a>
-  <a href="#faq">คำถามที่พบบ่อย</a>
-  <a href="#contact">ติดต่อเรา</a>
+  <a href="#how" data-en="How it works">หลักการทำงาน</a>
+  <a href="#services" data-en="Services">บริการ</a>
+  <a href="#dose" data-en="Dose guide">ปริมาณรังสีที่ใช้</a>
+  <a href="#pallet" data-en="Pallet planner">คำนวณกล่องต่อพาเลท</a>
+  <a href="#process" data-en="How to request service">ขั้นตอนการขอใช้บริการ</a>
+  <a href="#safety" data-en="Safety">ความปลอดภัย</a>
+  <a href="#standards" data-en="Standards &amp;amp; certification">มาตรฐานและการรับรอง</a>
+  <a href="#gallery" data-en="Facility">ภาพบรรยากาศ</a>
+  <a href="#faq" data-en="FAQ">คำถามที่พบบ่อย</a>
+  <a href="#contact" data-en="Contact us">ติดต่อเรา</a>
 </div>
 
 <aside class="rail" aria-hidden="true">
   <span class="rail-brand">Gamma Irradiation&nbsp;&nbsp;TINT</span>
   <span class="rail-line"><i id="railProg"></i></span>
-  <span class="rail-now" id="railNow">หน้าแรก</span>
+  <span class="rail-now" id="railNow" data-en="Home">หน้าแรก</span>
 </aside>
 
 <main>
 <!-- BOX LABEL: shown only when the link has ?job=…&box=… -->
-<section class="lbl-sec" id="label" data-name="ฉลากกล่อง" hidden>
+<section class="lbl-sec" id="label" data-name="ฉลากกล่อง" hidden data-en-name="Box label">
   <div class="wrap lbl-grid">
     <article class="lbl-wrap" id="lblCard" hidden>
       <div class="lbl-top">
@@ -654,148 +667,150 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
       </div>
       <div class="sticker" id="sticker"></div>
       <section class="lbl-cert" id="lblCert" aria-labelledby="lblCertH" hidden>
-        <h3 id="lblCertH"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>ใบรับรองการฉายรังสี (Certificate)</h3>
+        <h3 id="lblCertH" data-en="&lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z&quot;/&gt;&lt;path d=&quot;M14 3v5h5M9 13h6M9 17h4&quot;/&gt;&lt;/svg&gt;Irradiation certificate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>ใบรับรองการฉายรังสี (Certificate)</h3>
         <p class="cert-req" id="certReq" hidden></p>
         <div id="certList"></div>
-        <p class="cert-wait" id="certWait" hidden>ข้อมูลเลข Lot และจำนวนกล่องของแต่ละ Lot จะแสดงที่นี่หลังออกใบรับรอง</p>
+        <p class="cert-wait" id="certWait" hidden data-en="Lot numbers and the number of boxes in each lot will appear here once the certificate is issued.">ข้อมูลเลข Lot และจำนวนกล่องของแต่ละ Lot จะแสดงที่นี่หลังออกใบรับรอง</p>
       </section>
-      <p class="lbl-foot">ข้อมูลไม่ตรงกับฉลากบนกล่อง โทร <a href="tel:+6624019889,6101" target="_top">02 401 9889 ต่อ 6101–6103</a></p>
+      <p class="lbl-foot" data-en="Details don’t match the label on the box? Call &lt;a href=&quot;tel:+6624019889,6101&quot; target=&quot;_top&quot;&gt;+66 2 401 9889 ext. 6101–6103&lt;/a&gt;">ข้อมูลไม่ตรงกับฉลากบนกล่อง โทร <a href="tel:+6624019889,6101" target="_top">02 401 9889 ต่อ 6101–6103</a></p>
     </article>
     <div class="lbl lbl-loading" id="lblLoading" role="status" hidden>
       <header class="lbl-head">
         <span class="tic" role="img" aria-label="Thai Irradiation Center (TIC)"></span>
         <div class="lbl-title"><b>Irradiated by</b></div>
-        <span class="logo" role="img" aria-label="สทน. TINT"></span>
+        <span class="logo" role="img" aria-label="สทน. TINT" data-en-aria-label="TINT"></span>
       </header>
       <p class="lbl-addr">Thai Irradiation Center (TIC)<br>Thailand Institute of Nuclear Technology (TINT)</p>
-      <div class="lbl-box"><span>กล่องที่</span><b id="loadBox"></b></div>
-      <p class="load-msg"><i class="spin" aria-hidden="true"></i>กำลังโหลดข้อมูลกล่องจากระบบ…</p>
+      <div class="lbl-box"><span data-en="Box">กล่องที่</span><b id="loadBox"></b></div>
+      <p class="load-msg" data-en="&lt;i class=&quot;spin&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;Loading box details…"><i class="spin" aria-hidden="true"></i>กำลังโหลดข้อมูลกล่องจากระบบ…</p>
       <span class="sk"></span><span class="sk"></span><span class="sk short"></span>
     </div>
     <div class="notice" id="notice" role="alert" hidden>
-      <b>เปิดข้อมูลกล่องนี้ไม่ได้</b>
+      <b data-en="This box could not be opened">เปิดข้อมูลกล่องนี้ไม่ได้</b>
       <p id="noticeText"></p>
-      <p style="margin-top:8px">ติดต่อเจ้าหน้าที่ <a href="tel:+6624019889,6101" target="_top">02 401 9889 ต่อ 6101–6103</a></p>
-      <button class="pill pill-ghost retry" id="retry" type="button" hidden>ลองโหลดอีกครั้ง</button>
+      <p style="margin-top:8px" data-en="Please contact us at &lt;a href=&quot;tel:+6624019889,6101&quot; target=&quot;_top&quot;&gt;+66 2 401 9889 ext. 6101–6103&lt;/a&gt;">ติดต่อเจ้าหน้าที่ <a href="tel:+6624019889,6101" target="_top">02 401 9889 ต่อ 6101–6103</a></p>
+      <button class="pill pill-ghost retry" id="retry" type="button" hidden data-en="Try again">ลองโหลดอีกครั้ง</button>
     </div>
     <div class="lbl-aside">
-      <h2>ข้อมูลนี้มาจากระบบงานฉายรังสีของ สทน.</h2>
-      <p>ใช้ตรวจว่ากล่องนี้อยู่ในงานใด ฉายรังสีวันไหน และกำหนดปริมาณรังสีขั้นต่ำ (Min Dose) ไว้เท่าไร</p>
-      <p>การฉายรังสีแกมมาไม่ทำให้สินค้ามีรังสีตกค้าง</p>
-      <a class="pill pill-ghost" href="#hero">รู้จักการฉายรังสีแกมมา</a>
+      <h2 data-en="This information comes from TINT’s irradiation records">ข้อมูลนี้มาจากระบบงานฉายรังสีของ สทน.</h2>
+      <p data-en="Use it to check which job this box belongs to, when it was irradiated and the minimum dose (Min Dose) specified.">ใช้ตรวจว่ากล่องนี้อยู่ในงานใด ฉายรังสีวันไหน และกำหนดปริมาณรังสีขั้นต่ำ (Min Dose) ไว้เท่าไร</p>
+      <p data-en="Gamma irradiation does not make products radioactive.">การฉายรังสีแกมมาไม่ทำให้สินค้ามีรังสีตกค้าง</p>
+      <a class="pill pill-ghost" href="#hero" data-en="About gamma irradiation">รู้จักการฉายรังสีแกมมา</a>
     </div>
   </div>
 </section>
 
 <!-- HERO -->
-<section class="hero" id="hero" data-name="หน้าแรก">
+<section class="hero" id="hero" data-name="หน้าแรก" data-en-name="Home">
   <div class="wrap hero-grid">
     <div class="hero-text">
       <div class="wordmark" aria-hidden="true"><span class="w1">Gamma</span><span class="w2">Irradiation</span></div>
-      <h1><span class="nw">ฉายรังสีแกมมา</span> <span class="nw">ให้สินค้าปลอดเชื้อ</span> <span class="nw">ปลอดแมลง</span> <span class="nw">ทั้งที่ยังอยู่ในกล่อง</span></h1>
-      <p class="lede">บริการฉายรังสีด้วยโคบอลต์-60 สำหรับอาหาร สินค้าเกษตร เครื่องมือแพทย์ และตัวอย่างงานวิจัย โดยฝ่ายฉายรังสีแกมมา สถาบันเทคโนโลยีนิวเคลียร์แห่งชาติ (องค์การมหาชน) สาขาคลองห้า ปทุมธานี</p>
+      <h1><span class="nw" data-en="Gamma irradiation">ฉายรังสีแกมมา</span> <span class="nw" data-en="keeps products sterile">ให้สินค้าปลอดเชื้อ</span> <span class="nw" data-en="and insect-free">ปลอดแมลง</span> <span class="nw" data-en="right inside the box">ทั้งที่ยังอยู่ในกล่อง</span></h1>
+      <p class="lede" data-en="Cobalt-60 irradiation for food, agricultural products, medical devices and research samples, by the Gamma Irradiation Division, Thailand Institute of Nuclear Technology (Public Organization), Klong 5 Branch, Pathum Thani.">บริการฉายรังสีด้วยโคบอลต์-60 สำหรับอาหาร สินค้าเกษตร เครื่องมือแพทย์ และตัวอย่างงานวิจัย โดยฝ่ายฉายรังสีแกมมา สถาบันเทคโนโลยีนิวเคลียร์แห่งชาติ (องค์การมหาชน) สาขาคลองห้า ปทุมธานี</p>
       <div class="hero-cta">
-        <a class="pill pill-dark" href="tel:+6624019889,6101" target="_top">
+        <a class="pill pill-dark" href="tel:+6624019889,6101" target="_top" data-en="
+          &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;&lt;path d=&quot;M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z&quot;/&gt;&lt;/svg&gt;
+          Call us">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
           โทรสอบถาม
         </a>
-        <a class="pill pill-ghost" href="#services">ดูบริการ</a>
+        <a class="pill pill-ghost" href="#services" data-en="Our services">ดูบริการ</a>
       </div>
     </div>
 
     <figure class="pool" style="margin:0">
       <div class="pool-view">
-        <span class="pool-tag">แบบจำลอง 3 มิติ (Batch Mode)</span>
-        <iframe id="carrier3d" src="carrier3d.html" title="แบบจำลอง 3 มิติ: ตู้ฉายรังสี 9 ตู้หมุนเวียนรอบแผ่นต้นกำเนิดรังสี (Batch Mode)" loading="lazy" tabindex="-1"></iframe>
+        <span class="pool-tag" data-en="3D model (Batch Mode)">แบบจำลอง 3 มิติ (Batch Mode)</span>
+        <iframe id="carrier3d" src="carrier3d.html" title="แบบจำลอง 3 มิติ: ตู้ฉายรังสี 9 ตู้หมุนเวียนรอบแผ่นต้นกำเนิดรังสี (Batch Mode)" loading="lazy" tabindex="-1" data-en-title="3D model: 9 irradiation carriers cycling around the source rack (Batch Mode)"></iframe>
       </div>
       <figcaption class="pool-foot">
-        <p id="poolMsg">Batch Mode: ตู้ฉาย 9 ตู้สลับฝั่งรอบแผ่นต้นกำเนิดรังสีครบ 9 รอบ ทุกด้านของตู้จึงได้รับรังสีทั่วถึง</p>
-        <span class="pool-count"><small>รอบที่</small><span id="poolStep">1</span>/9</span>
+        <p id="poolMsg" data-en="Batch Mode: the 9 carriers swap sides around the source rack for 9 rounds, so every side of each carrier is exposed.">Batch Mode: ตู้ฉาย 9 ตู้สลับฝั่งรอบแผ่นต้นกำเนิดรังสีครบ 9 รอบ ทุกด้านของตู้จึงได้รับรังสีทั่วถึง</p>
+        <span class="pool-count"><small data-en="Round">รอบที่</small><span id="poolStep">1</span>/9</span>
       </figcaption>
     </figure>
 
     <div class="stats">
-      <div class="stat"><b>Co-60</b><span>แหล่งกำเนิดรังสีแกมมา</span></div>
-      <div class="stat"><b>9</b><span>ตู้ฉายหมุนรอบแหล่งรังสี</span></div>
-      <div class="stat"><b>0.05–50</b><span>ช่วงปริมาณรังสี (kGy) ตามชนิดงาน</span></div>
+      <div class="stat"><b>Co-60</b><span data-en="Gamma radiation source">แหล่งกำเนิดรังสีแกมมา</span></div>
+      <div class="stat"><b>9</b><span data-en="Carriers move around the source">ตู้ฉายหมุนรอบแหล่งรังสี</span></div>
+      <div class="stat"><b>0.05–50</b><span data-en="Dose range (kGy) by application">ช่วงปริมาณรังสี (kGy) ตามชนิดงาน</span></div>
     </div>
   </div>
 </section>
 
 <!-- HOW -->
-<section class="sec dark" id="how" data-name="หลักการทำงาน">
+<section class="sec dark" id="how" data-name="หลักการทำงาน" data-en-name="How it works">
   <div class="wrap">
     <div class="sec-head">
-      <h2><span class="serif">How it works</span>รังสีแกมมาทำงานอย่างไร</h2>
-      <p>การฉายรังสีเป็นกระบวนการเย็น ใช้พลังงานรังสีแทนความร้อนหรือสารเคมี</p>
+      <h2 data-en="&lt;span class=&quot;serif&quot;&gt;How it works&lt;/span&gt;How gamma irradiation works"><span class="serif">How it works</span>รังสีแกมมาทำงานอย่างไร</h2>
+      <p data-en="Irradiation is a cold process: it uses radiation energy instead of heat or chemicals.">การฉายรังสีเป็นกระบวนการเย็น ใช้พลังงานรังสีแทนความร้อนหรือสารเคมี</p>
     </div>
     <ol class="how">
       <li>
-        <h3>แหล่งรังสีพักอยู่ใต้น้ำ</h3>
-        <p>โคบอลต์-60 ถูกเก็บในสระน้ำลึก น้ำทำหน้าที่กั้นรังสีระหว่างที่ไม่ได้ใช้งาน เมื่อเริ่มฉาย ระบบจะยกแหล่งรังสีขึ้นในห้องฉายที่ล้อมด้วยผนังคอนกรีตหนา</p>
+        <h3 data-en="The source rests under water">แหล่งรังสีพักอยู่ใต้น้ำ</h3>
+        <p data-en="Cobalt-60 is stored in a deep pool, where the water shields its radiation while it is not in use. To irradiate, the source is raised into an irradiation room surrounded by thick concrete walls.">โคบอลต์-60 ถูกเก็บในสระน้ำลึก น้ำทำหน้าที่กั้นรังสีระหว่างที่ไม่ได้ใช้งาน เมื่อเริ่มฉาย ระบบจะยกแหล่งรังสีขึ้นในห้องฉายที่ล้อมด้วยผนังคอนกรีตหนา</p>
       </li>
       <li>
-        <h3>ตู้ฉายหมุนรอบแหล่งรังสี</h3>
-        <p>สินค้าถูกจัดเข้าตู้ฉาย 9 ตู้ ที่เวียนผ่านทุกตำแหน่งรอบแหล่งรังสี ทุกกล่องจึงได้รับรังสีใกล้เคียงกัน</p>
+        <h3 data-en="Carriers move around the source">ตู้ฉายหมุนรอบแหล่งรังสี</h3>
+        <p data-en="Products are loaded into 9 carriers that cycle through every position around the source, so every box receives a similar dose.">สินค้าถูกจัดเข้าตู้ฉาย 9 ตู้ ที่เวียนผ่านทุกตำแหน่งรอบแหล่งรังสี ทุกกล่องจึงได้รับรังสีใกล้เคียงกัน</p>
       </li>
       <li>
-        <h3>รังสีหยุดการแบ่งตัวของเชื้อและแมลง</h3>
-        <p>รังสีทะลุผ่านบรรจุภัณฑ์และทำลาย DNA ของจุลินทรีย์และแมลง สินค้าแทบไม่ร้อนขึ้น และไม่มีรังสีตกค้าง</p>
+        <h3 data-en="Radiation stops microbes and insects from multiplying">รังสีหยุดการแบ่งตัวของเชื้อและแมลง</h3>
+        <p data-en="Radiation passes through the packaging and damages the DNA of microbes and insects. Products barely warm up and no radiation remains.">รังสีทะลุผ่านบรรจุภัณฑ์และทำลาย DNA ของจุลินทรีย์และแมลง สินค้าแทบไม่ร้อนขึ้น และไม่มีรังสีตกค้าง</p>
       </li>
     </ol>
   </div>
 </section>
 
 <!-- SERVICES -->
-<section class="sec" id="services" data-name="บริการ">
+<section class="sec" id="services" data-name="บริการ" data-en-name="Services">
   <div class="wrap">
     <div class="sec-head">
-      <h2><span class="serif">Services</span>งานที่เราให้บริการ</h2>
-      <p>รับฉายรังสีให้บุคคลทั่วไป บริษัทเอกชน และหน่วยงานรัฐ ตั้งแต่ตัวอย่างงานวิจัยไปจนถึงสินค้าทั้งพาเลท</p>
+      <h2 data-en="&lt;span class=&quot;serif&quot;&gt;Services&lt;/span&gt;What we irradiate"><span class="serif">Services</span>งานที่เราให้บริการ</h2>
+      <p data-en="We serve individuals, private companies and government agencies, from research samples to full pallets of product.">รับฉายรังสีให้บุคคลทั่วไป บริษัทเอกชน และหน่วยงานรัฐ ตั้งแต่ตัวอย่างงานวิจัยไปจนถึงสินค้าทั้งพาเลท</p>
     </div>
     <div class="svc">
       <article class="card">
-        <h3>อาหารและสินค้าเกษตร</h3>
-        <span class="dose-chip">0.1–10 kGy <i>ตามวัตถุประสงค์</i></span>
-        <p>ลดจุลินทรีย์ ยืดอายุการเก็บรักษา และกำจัดแมลงในโรงเก็บ</p>
-        <ul><li>เครื่องเทศ</li><li>สมุนไพร</li><li>อาหารแปรรูป</li><li>ธัญพืช</li><li>อาหารสัตว์เลี้ยง</li></ul>
+        <h3 data-en="Food and agricultural products">อาหารและสินค้าเกษตร</h3>
+        <span class="dose-chip">0.1–10 kGy <i data-en="By purpose">ตามวัตถุประสงค์</i></span>
+        <p data-en="Reduce microbes, extend shelf life and control storage insects.">ลดจุลินทรีย์ ยืดอายุการเก็บรักษา และกำจัดแมลงในโรงเก็บ</p>
+        <ul><li data-en="Spices">เครื่องเทศ</li><li data-en="Herbs">สมุนไพร</li><li data-en="Processed food">อาหารแปรรูป</li><li data-en="Grains">ธัญพืช</li><li data-en="Pet food">อาหารสัตว์เลี้ยง</li></ul>
       </article>
       <article class="card">
-        <h3>ผลไม้สดเพื่อส่งออก</h3>
-        <span class="dose-chip">0.4–1 kGy <i>กำจัดแมลง</i></span>
-        <p>ฉายรังสีกำจัดแมลงตามข้อกำหนดกักกันพืชของประเทศคู่ค้า เช่น การส่งออกผลไม้ไทยไปสหรัฐอเมริกา</p>
-        <ul><li>มะม่วง</li><li>ลำไย</li><li>มังคุด</li><li>ลิ้นจี่</li></ul>
+        <h3 data-en="Fresh fruit for export">ผลไม้สดเพื่อส่งออก</h3>
+        <span class="dose-chip">0.4–1 kGy <i data-en="Insect control">กำจัดแมลง</i></span>
+        <p data-en="Phytosanitary irradiation that meets the quarantine rules of trading partners, such as Thai fruit exported to the United States.">ฉายรังสีกำจัดแมลงตามข้อกำหนดกักกันพืชของประเทศคู่ค้า เช่น การส่งออกผลไม้ไทยไปสหรัฐอเมริกา</p>
+        <ul><li data-en="Mango">มะม่วง</li><li data-en="Longan">ลำไย</li><li data-en="Mangosteen">มังคุด</li><li data-en="Lychee">ลิ้นจี่</li></ul>
       </article>
       <article class="card feature">
-        <span class="flag">งานที่กำลังขยายบริการ</span>
-        <h3>เครื่องมือแพทย์</h3>
-        <span class="dose-chip">15–35 kGy <i>ทำให้ปราศจากเชื้อ</i></span>
-        <p>ฆ่าเชื้อเครื่องมือแพทย์ใช้ครั้งเดียวในกล่องที่ปิดผนึกแล้ว กำหนดปริมาณรังสีตามแนวทาง ISO 11137</p>
-        <ul><li>ไซริงจ์</li><li>ถุงมือ</li><li>ชุดให้น้ำเกลือ</li><li>วัสดุทำแผล</li></ul>
+        <span class="flag" data-en="Expanding service">งานที่กำลังขยายบริการ</span>
+        <h3 data-en="Medical devices">เครื่องมือแพทย์</h3>
+        <span class="dose-chip">15–35 kGy <i data-en="Sterilization">ทำให้ปราศจากเชื้อ</i></span>
+        <p data-en="Sterilization of single-use medical devices in sealed boxes, with the dose set according to ISO 11137.">ฆ่าเชื้อเครื่องมือแพทย์ใช้ครั้งเดียวในกล่องที่ปิดผนึกแล้ว กำหนดปริมาณรังสีตามแนวทาง ISO 11137</p>
+        <ul><li data-en="Syringes">ไซริงจ์</li><li data-en="Gloves">ถุงมือ</li><li data-en="IV sets">ชุดให้น้ำเกลือ</li><li data-en="Wound dressings">วัสดุทำแผล</li></ul>
       </article>
       <article class="card">
-        <h3>ตัวอย่างงานวิจัย</h3>
-        <span class="dose-chip">ตามแผนการทดลอง</span>
-        <p>ฉายตัวอย่างให้นักวิจัย นักศึกษา และหน่วยงาน ตามปริมาณรังสีที่ออกแบบไว้ พร้อมรายงานปริมาณรังสีที่วัดได้จริง</p>
-        <ul><li>วัสดุพอลิเมอร์</li><li>เมล็ดพันธุ์</li><li>ตัวอย่างทดสอบ</li></ul>
+        <h3 data-en="Research samples">ตัวอย่างงานวิจัย</h3>
+        <span class="dose-chip" data-en="As per your test plan">ตามแผนการทดลอง</span>
+        <p data-en="We irradiate samples for researchers, students and organizations at the doses they design, with a report of the dose actually measured.">ฉายตัวอย่างให้นักวิจัย นักศึกษา และหน่วยงาน ตามปริมาณรังสีที่ออกแบบไว้ พร้อมรายงานปริมาณรังสีที่วัดได้จริง</p>
+        <ul><li data-en="Polymers">วัสดุพอลิเมอร์</li><li data-en="Seeds">เมล็ดพันธุ์</li><li data-en="Test specimens">ตัวอย่างทดสอบ</li></ul>
       </article>
     </div>
     <p class="svc-note">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/></svg>
-      <span>ทุกงานมีรายงานปริมาณรังสีจากดอซิมิเตอร์ และขอใบรับรองการฉายรังสีเพิ่มได้</span>
+      <span data-en="Every job comes with a dosimetry report, and an irradiation certificate is available on request.">ทุกงานมีรายงานปริมาณรังสีจากดอซิมิเตอร์ และขอใบรับรองการฉายรังสีเพิ่มได้</span>
     </p>
   </div>
 </section>
 
 <!-- DOSE FINDER -->
-<section class="sec" id="dose" data-name="ปริมาณรังสี" style="padding-top:0">
+<section class="sec" id="dose" data-name="ปริมาณรังสี" style="padding-top:0" data-en-name="Dose">
   <div class="wrap">
     <div class="sec-head">
-      <h2><span class="serif">Dose finder</span>สินค้าของคุณใช้รังสีเท่าไร</h2>
-      <p>เลือกประเภทสินค้าเพื่อดูวัตถุประสงค์และช่วงปริมาณรังสีที่ใช้โดยทั่วไป หน่วย kGy (กิโลเกรย์) คือพลังงานรังสี 1,000 จูลต่อสินค้า 1 กิโลกรัม</p>
+      <h2 data-en="&lt;span class=&quot;serif&quot;&gt;Dose finder&lt;/span&gt;What dose does your product need?"><span class="serif">Dose finder</span>สินค้าของคุณใช้รังสีเท่าไร</h2>
+      <p data-en="Choose a product type to see the purpose and the typical dose range. One kGy (kilogray) is 1,000 joules of radiation energy absorbed per kilogram of product.">เลือกประเภทสินค้าเพื่อดูวัตถุประสงค์และช่วงปริมาณรังสีที่ใช้โดยทั่วไป หน่วย kGy (กิโลเกรย์) คือพลังงานรังสี 1,000 จูลต่อสินค้า 1 กิโลกรัม</p>
     </div>
     <div class="finder">
-      <div class="chips" role="group" aria-label="เลือกประเภทสินค้า" id="chips"></div>
+      <div class="chips" role="group" aria-label="เลือกประเภทสินค้า" id="chips" data-en-aria-label="Choose a product type"></div>
       <div class="result" aria-live="polite">
         <div class="result-top">
           <div><h3 id="rName"></h3><p class="purpose" id="rPurpose"></p></div>
@@ -808,47 +823,47 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
         </div>
         <p class="result-note" id="rNote"></p>
       </div>
-      <p class="finder-foot">ตัวเลขเป็นช่วงค่าโดยทั่วไปเพื่อประกอบความเข้าใจ ปริมาณรังสีจริงกำหนดจากข้อกำหนดของลูกค้า ผลการทดสอบ และประกาศของสำนักงานคณะกรรมการอาหารและยาสำหรับสินค้าอาหาร</p>
+      <p class="finder-foot" data-en="Figures are typical ranges for guidance. The actual dose is set by the customer’s specification, test results and, for food, the regulations of the Thai Food and Drug Administration.">ตัวเลขเป็นช่วงค่าโดยทั่วไปเพื่อประกอบความเข้าใจ ปริมาณรังสีจริงกำหนดจากข้อกำหนดของลูกค้า ผลการทดสอบ และประกาศของสำนักงานคณะกรรมการอาหารและยาสำหรับสินค้าอาหาร</p>
     </div>
   </div>
 </section>
 
 <!-- PALLET PLANNER -->
-<section class="sec" id="pallet" data-name="คำนวณพาเลท" style="padding-top:0">
+<section class="sec" id="pallet" data-name="คำนวณพาเลท" style="padding-top:0" data-en-name="Pallet planner">
   <div class="wrap">
     <div class="sec-head">
-      <h2><span class="serif">Pallet planner</span>สินค้าของคุณวางได้กี่กล่อง กี่ถัง</h2>
-      <p>กรอกขนาดกล่องหรือถังกลมของสินค้า ระบบจะจัดเรียงบนพาเลทของตู้ฉาย กว้าง 55 × ยาว 120 ซม. วางสูงได้ไม่เกิน 120 ซม. แล้วบอกจำนวนต่อพาเลท ต่อตู้ และเมื่อเต็มทั้ง 9 ตู้</p>
+      <h2 data-en="&lt;span class=&quot;serif&quot;&gt;Pallet planner&lt;/span&gt;How many boxes or drums fit?"><span class="serif">Pallet planner</span>สินค้าของคุณวางได้กี่กล่อง กี่ถัง</h2>
+      <p data-en="Enter the size of your box or drum. We arrange it on the carrier pallet (55 × 120 cm, stacked no higher than 120 cm) and show how many fit per pallet, per carrier and in all 9 carriers.">กรอกขนาดกล่องหรือถังกลมของสินค้า ระบบจะจัดเรียงบนพาเลทของตู้ฉาย กว้าง 55 × ยาว 120 ซม. วางสูงได้ไม่เกิน 120 ซม. แล้วบอกจำนวนต่อพาเลท ต่อตู้ และเมื่อเต็มทั้ง 9 ตู้</p>
     </div>
     <div class="finder pal">
       <form class="pal-form" id="palForm" novalidate>
-        <div class="pal-shape" role="radiogroup" aria-label="รูปทรงบรรจุภัณฑ์">
-          <button type="button" role="radio" aria-checked="true" data-shape="box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5v9L12 21l9-4.5v-9L12 3z M3 7.5 12 12l9-4.5 M12 12v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>กล่อง</button>
-          <button type="button" role="radio" aria-checked="false" data-shape="drum"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7" ry="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13 M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>ถังกลม</button>
+        <div class="pal-shape" role="radiogroup" aria-label="รูปทรงบรรจุภัณฑ์" data-en-aria-label="Package shape">
+          <button type="button" role="radio" aria-checked="true" data-shape="box" data-en="&lt;svg viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M12 3 3 7.5v9L12 21l9-4.5v-9L12 3z M3 7.5 12 12l9-4.5 M12 12v9&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linejoin=&quot;round&quot;/&gt;&lt;/svg&gt;Box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5v9L12 21l9-4.5v-9L12 3z M3 7.5 12 12l9-4.5 M12 12v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>กล่อง</button>
+          <button type="button" role="radio" aria-checked="false" data-shape="drum" data-en="&lt;svg viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot;&gt;&lt;ellipse cx=&quot;12&quot; cy=&quot;5.5&quot; rx=&quot;7&quot; ry=&quot;2.5&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot;/&gt;&lt;path d=&quot;M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13 M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot;/&gt;&lt;/svg&gt;Drum"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7" ry="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13 M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>ถังกลม</button>
         </div>
         <div class="pal-dims" data-for="box">
-          <label class="pal-field"><span>กว้าง</span><span class="pal-in"><input id="palW" type="number" inputmode="decimal" min="5" max="120" step="0.1" value="30" aria-describedby="palErr"><i>ซม.</i></span></label>
+          <label class="pal-field"><span data-en="Width">กว้าง</span><span class="pal-in"><input id="palW" type="number" inputmode="decimal" min="5" max="120" step="0.1" value="30" aria-describedby="palErr"><i data-en="cm">ซม.</i></span></label>
           <span class="pal-x" aria-hidden="true">×</span>
-          <label class="pal-field"><span>ยาว</span><span class="pal-in"><input id="palL" type="number" inputmode="decimal" min="5" max="120" step="0.1" value="40" aria-describedby="palErr"><i>ซม.</i></span></label>
+          <label class="pal-field"><span data-en="Length">ยาว</span><span class="pal-in"><input id="palL" type="number" inputmode="decimal" min="5" max="120" step="0.1" value="40" aria-describedby="palErr"><i data-en="cm">ซม.</i></span></label>
           <span class="pal-x" aria-hidden="true">×</span>
-          <label class="pal-field"><span>สูง</span><span class="pal-in"><input id="palH" type="number" inputmode="decimal" min="5" max="120" step="0.1" value="30" aria-describedby="palErr"><i>ซม.</i></span></label>
+          <label class="pal-field"><span data-en="Height">สูง</span><span class="pal-in"><input id="palH" type="number" inputmode="decimal" min="5" max="120" step="0.1" value="30" aria-describedby="palErr"><i data-en="cm">ซม.</i></span></label>
         </div>
         <div class="pal-dims two" data-for="drum" hidden>
-          <label class="pal-field"><span>เส้นผ่านศูนย์กลาง</span><span class="pal-in"><input id="palD" type="number" inputmode="decimal" min="10" max="120" step="0.1" value="30" aria-describedby="palErr"><i>ซม.</i></span></label>
+          <label class="pal-field"><span data-en="Diameter">เส้นผ่านศูนย์กลาง</span><span class="pal-in"><input id="palD" type="number" inputmode="decimal" min="10" max="120" step="0.1" value="30" aria-describedby="palErr"><i data-en="cm">ซม.</i></span></label>
           <span class="pal-x" aria-hidden="true">×</span>
-          <label class="pal-field"><span>สูง</span><span class="pal-in"><input id="palDH" type="number" inputmode="decimal" min="5" max="120" step="0.1" value="40" aria-describedby="palErr"><i>ซม.</i></span></label>
+          <label class="pal-field"><span data-en="Height">สูง</span><span class="pal-in"><input id="palDH" type="number" inputmode="decimal" min="5" max="120" step="0.1" value="40" aria-describedby="palErr"><i data-en="cm">ซม.</i></span></label>
         </div>
-        <label class="pal-tip" data-for="box"><input type="checkbox" id="palTip"><span>วางตะแคงกล่องได้<small>เลือกเมื่อสินค้าไม่มีข้อกำหนดให้วางด้านบนขึ้นเสมอ ระบบจะลองทุกด้านแล้วเลือกแบบที่ได้มากที่สุด</small></span></label>
-        <p class="pal-tip-note" data-for="drum" hidden>ถังวางตั้งเสมอ ระบบจะลองเรียงแบบตารางและแบบสลับฟันปลา แล้วเลือกแบบที่ได้มากที่สุด</p>
-        <p class="pal-presets-l">ลองขนาดตัวอย่าง</p>
-        <div class="chips pal-presets" id="palPresets" data-for="box" role="group" aria-label="ขนาดกล่องตัวอย่าง">
+        <label class="pal-tip" data-for="box"><input type="checkbox" id="palTip"><span data-en="Boxes may lie on their side&lt;small&gt;Tick this if the product has no “this side up” rule. Every orientation is tried and the best one is used.&lt;/small&gt;">วางตะแคงกล่องได้<small>เลือกเมื่อสินค้าไม่มีข้อกำหนดให้วางด้านบนขึ้นเสมอ ระบบจะลองทุกด้านแล้วเลือกแบบที่ได้มากที่สุด</small></span></label>
+        <p class="pal-tip-note" data-for="drum" hidden data-en="Drums always stand upright. Square-grid and staggered rows are both tried and the best one is used.">ถังวางตั้งเสมอ ระบบจะลองเรียงแบบตารางและแบบสลับฟันปลา แล้วเลือกแบบที่ได้มากที่สุด</p>
+        <p class="pal-presets-l" data-en="Try a sample size">ลองขนาดตัวอย่าง</p>
+        <div class="chips pal-presets" id="palPresets" data-for="box" role="group" aria-label="ขนาดกล่องตัวอย่าง" data-en-aria-label="Sample box sizes">
           <button type="button" class="chip" data-d="30,40,30">30 × 40 × 30</button>
           <button type="button" class="chip" data-d="25,35,20">25 × 35 × 20</button>
           <button type="button" class="chip" data-d="40,60,40">40 × 60 × 40</button>
           <button type="button" class="chip" data-d="20,30,25">20 × 30 × 25</button>
           <button type="button" class="chip" data-d="50,50,50">50 × 50 × 50</button>
         </div>
-        <div class="chips pal-presets" id="palDrumPresets" data-for="drum" role="group" aria-label="ขนาดถังตัวอย่าง" hidden>
+        <div class="chips pal-presets" id="palDrumPresets" data-for="drum" role="group" aria-label="ขนาดถังตัวอย่าง" hidden data-en-aria-label="Sample drum sizes">
           <button type="button" class="chip" data-d="30,40">Ø30 × 40</button>
           <button type="button" class="chip" data-d="25,35">Ø25 × 35</button>
           <button type="button" class="chip" data-d="32,45">Ø32 × 45</button>
@@ -859,215 +874,216 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
       <p class="pal-err" id="palErr" role="alert" hidden></p>
       <div id="palOut" aria-live="polite">
         <div class="pal-stats">
-          <div class="pal-stat"><span>ต่อชั้น</span><b id="sLayer">–</b><small class="unit">กล่อง</small></div>
-          <div class="pal-stat"><span>จำนวนชั้น</span><b id="sLayers">–</b><small id="sStack">ชั้น</small></div>
-          <div class="pal-stat hl"><span>1 พาเลท</span><b id="sPallet">–</b><small class="unit">กล่อง</small></div>
-          <div class="pal-stat"><span>1 ตู้ (2 พาเลท)</span><b id="sCarrier">–</b><small class="unit">กล่อง</small></div>
-          <div class="pal-stat big"><span>เต็ม 9 ตู้</span><b id="sAll">–</b><small><span class="unit">กล่อง</span> (18 พาเลท)</small></div>
+          <div class="pal-stat"><span data-en="Per layer">ต่อชั้น</span><b id="sLayer">–</b><small class="unit" data-en="boxes">กล่อง</small></div>
+          <div class="pal-stat"><span data-en="Layers">จำนวนชั้น</span><b id="sLayers">–</b><small id="sStack" data-en="layers">ชั้น</small></div>
+          <div class="pal-stat hl"><span data-en="1 pallet">1 พาเลท</span><b id="sPallet">–</b><small class="unit" data-en="boxes">กล่อง</small></div>
+          <div class="pal-stat"><span data-en="1 carrier (2 pallets)">1 ตู้ (2 พาเลท)</span><b id="sCarrier">–</b><small class="unit" data-en="boxes">กล่อง</small></div>
+          <div class="pal-stat big"><span data-en="All 9 carriers">เต็ม 9 ตู้</span><b id="sAll">–</b><small data-en="&lt;span class=&quot;unit&quot;&gt;boxes&lt;/span&gt; (18 pallets)"><span class="unit">กล่อง</span> (18 พาเลท)</small></div>
         </div>
         <div class="pal-views">
-          <figure><svg id="pal3d" viewBox="0 0 100 60" role="img" aria-labelledby="pal3dCap"></svg><figcaption id="pal3dCap">ภาพการจัดเรียงบนพาเลท</figcaption></figure>
-          <figure><svg id="palTop" viewBox="0 0 100 60" role="img" aria-labelledby="palTopCap"></svg><figcaption id="palTopCap">มุมมองจากด้านบน 1 ชั้น</figcaption></figure>
+          <figure><svg id="pal3d" viewBox="0 0 100 60" role="img" aria-labelledby="pal3dCap"></svg><figcaption id="pal3dCap" data-en="Arrangement on the pallet">ภาพการจัดเรียงบนพาเลท</figcaption></figure>
+          <figure><svg id="palTop" viewBox="0 0 100 60" role="img" aria-labelledby="palTopCap"></svg><figcaption id="palTopCap" data-en="Top view of one layer">มุมมองจากด้านบน 1 ชั้น</figcaption></figure>
         </div>
         <p class="result-note pal-note" id="palNote"></p>
       </div>
-      <p class="finder-foot">ผลคำนวณเป็นค่าประมาณเพื่อวางแผน ทุกชั้นจัดเรียงแบบเดียวกันและไม่วางเกินขอบพาเลท การซ้อนถังหลายชั้นทำได้เมื่อฝาถังรับน้ำหนักถังด้านบนได้ จำนวนที่จัดได้จริงขึ้นกับน้ำหนักและความแข็งแรงของบรรจุภัณฑ์ ความหนาแน่นของสินค้า และการจัดวางของเจ้าหน้าที่เพื่อให้ปริมาณรังสีสม่ำเสมอ</p>
+      <p class="finder-foot" data-en="Results are estimates for planning. Every layer uses the same arrangement and nothing overhangs the pallet. Drums can be stacked only if their lids can carry the drums above. The actual count depends on the weight and strength of the packaging, the product density, and how our staff arrange the load for an even dose.">ผลคำนวณเป็นค่าประมาณเพื่อวางแผน ทุกชั้นจัดเรียงแบบเดียวกันและไม่วางเกินขอบพาเลท การซ้อนถังหลายชั้นทำได้เมื่อฝาถังรับน้ำหนักถังด้านบนได้ จำนวนที่จัดได้จริงขึ้นกับน้ำหนักและความแข็งแรงของบรรจุภัณฑ์ ความหนาแน่นของสินค้า และการจัดวางของเจ้าหน้าที่เพื่อให้ปริมาณรังสีสม่ำเสมอ</p>
     </div>
   </div>
 </section>
 
 <!-- PROCESS -->
-<section class="sec" id="process" data-name="ขั้นตอน" style="padding-top:0">
+<section class="sec" id="process" data-name="ขั้นตอน" style="padding-top:0" data-en-name="Process">
   <div class="wrap">
     <div class="sec-head">
-      <h2><span class="serif">Process</span>ขั้นตอนการขอใช้บริการ</h2>
-      <p>ตั้งแต่ติดต่อครั้งแรกจนรับสินค้าคืน</p>
+      <h2 data-en="&lt;span class=&quot;serif&quot;&gt;Process&lt;/span&gt;How to request service"><span class="serif">Process</span>ขั้นตอนการขอใช้บริการ</h2>
+      <p data-en="From first contact to collecting your products">ตั้งแต่ติดต่อครั้งแรกจนรับสินค้าคืน</p>
     </div>
     <ol class="steps">
-      <li><h3>ติดต่อและยื่นคำขอ</h3><p>แจ้งชนิดสินค้า จำนวน ขนาดกล่อง น้ำหนัก และปริมาณรังสีที่ต้องการ พร้อมกรอกแบบคำขอใช้บริการ (ลอง<a href="#pallet">คำนวณจำนวนกล่องต่อพาเลท</a>ก่อนได้)</p></li>
-      <li><h3>ตรวจเอกสารและนัดวันฉาย</h3><p>เจ้าหน้าที่ตรวจข้อมูล คำนวณเวลาฉาย และนัดวันนำสินค้าเข้า</p></li>
-      <li><h3>รับสินค้าเข้า</h3><p>ตรวจนับสินค้าทีละพาเลท และตรวจ Lot ให้ตรงกับเอกสาร</p></li>
-      <li><h3>ฉายรังสี</h3><p>จัดสินค้าเข้าตู้ฉาย และวางดอซิมิเตอร์ไว้กับสินค้าเพื่อวัดปริมาณรังสีที่ได้รับจริง</p></li>
-      <li><h3>ตรวจวัดและออกรายงาน</h3><p>อ่านค่าดอซิมิเตอร์ ออกรายงานปริมาณรังสี และใบรับรองการฉายรังสีเมื่อลูกค้าร้องขอ</p></li>
-      <li><h3>รับสินค้าคืน</h3><p>ชำระค่าบริการ แล้วรับสินค้าและเอกสารกลับ</p></li>
+      <li><h3 data-en="Contact us and submit a request">ติดต่อและยื่นคำขอ</h3><p data-en="Tell us the product type, quantity, box size, weight and required dose, and fill in the service request form (you can &lt;a href=&quot;#pallet&quot;&gt;work out boxes per pallet&lt;/a&gt; first).">แจ้งชนิดสินค้า จำนวน ขนาดกล่อง น้ำหนัก และปริมาณรังสีที่ต้องการ พร้อมกรอกแบบคำขอใช้บริการ (ลอง<a href="#pallet">คำนวณจำนวนกล่องต่อพาเลท</a>ก่อนได้)</p></li>
+      <li><h3 data-en="Document check and scheduling">ตรวจเอกสารและนัดวันฉาย</h3><p data-en="Our staff review the details, calculate the irradiation time and book a delivery date.">เจ้าหน้าที่ตรวจข้อมูล คำนวณเวลาฉาย และนัดวันนำสินค้าเข้า</p></li>
+      <li><h3 data-en="Receiving">รับสินค้าเข้า</h3><p data-en="Products are counted pallet by pallet and each lot is checked against the documents.">ตรวจนับสินค้าทีละพาเลท และตรวจ Lot ให้ตรงกับเอกสาร</p></li>
+      <li><h3 data-en="Irradiation">ฉายรังสี</h3><p data-en="Products are loaded into the carriers with dosimeters placed alongside to measure the dose actually received.">จัดสินค้าเข้าตู้ฉาย และวางดอซิมิเตอร์ไว้กับสินค้าเพื่อวัดปริมาณรังสีที่ได้รับจริง</p></li>
+      <li><h3 data-en="Measurement and reporting">ตรวจวัดและออกรายงาน</h3><p data-en="The dosimeters are read and a dose report is issued, plus an irradiation certificate on request.">อ่านค่าดอซิมิเตอร์ ออกรายงานปริมาณรังสี และใบรับรองการฉายรังสีเมื่อลูกค้าร้องขอ</p></li>
+      <li><h3 data-en="Collection">รับสินค้าคืน</h3><p data-en="Pay the service fee, then collect your products and documents.">ชำระค่าบริการ แล้วรับสินค้าและเอกสารกลับ</p></li>
     </ol>
   </div>
 </section>
 
 <!-- SAFETY -->
-<section class="sec" id="safety" data-name="ความปลอดภัย" style="padding-top:0">
+<section class="sec" id="safety" data-name="ความปลอดภัย" style="padding-top:0" data-en-name="Safety">
   <div class="wrap">
     <div class="sec-head">
-      <h2><span class="serif">Safety</span>ปลอดภัยทั้งสินค้า คนทำงาน และชุมชน</h2>
+      <h2 data-en="&lt;span class=&quot;serif&quot;&gt;Safety&lt;/span&gt;Safe for products, staff and the community"><span class="serif">Safety</span>ปลอดภัยทั้งสินค้า คนทำงาน และชุมชน</h2>
     </div>
     <div class="safe">
       <div class="safe-item">
         <span class="safe-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.7z"/><path d="m9 12 2 2 4-4"/></svg></span>
-        <div><h3>ไม่มีรังสีตกค้าง</h3><p>พลังงานรังสีแกมมาจากโคบอลต์-60 ไม่สูงพอจะทำให้สินค้ากลายเป็นสารกัมมันตรังสี จึงนำสินค้าไปใช้ได้ทันทีหลังฉาย</p></div>
+        <div><h3 data-en="No residual radioactivity">ไม่มีรังสีตกค้าง</h3><p data-en="Gamma rays from cobalt-60 are not energetic enough to make products radioactive, so products can be used right after irradiation.">พลังงานรังสีแกมมาจากโคบอลต์-60 ไม่สูงพอจะทำให้สินค้ากลายเป็นสารกัมมันตรังสี จึงนำสินค้าไปใช้ได้ทันทีหลังฉาย</p></div>
       </div>
       <div class="safe-item">
         <span class="safe-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
-        <div><h3>ระบบ interlock หลายชั้น</h3><p>หากประตูถูกเปิดหรือมีการกดปุ่มหยุดฉุกเฉิน ระบบจะลดแหล่งรังสีกลับลงสระน้ำโดยอัตโนมัติ</p></div>
+        <div><h3 data-en="Multiple interlocks">ระบบ interlock หลายชั้น</h3><p data-en="If a door is opened or an emergency stop is pressed, the source is automatically lowered back into the pool.">หากประตูถูกเปิดหรือมีการกดปุ่มหยุดฉุกเฉิน ระบบจะลดแหล่งรังสีกลับลงสระน้ำโดยอัตโนมัติ</p></div>
       </div>
       <div class="safe-item">
         <span class="safe-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
-        <div><h3>ตรวจวัดรังสีทุกครั้งที่เข้าห้องฉาย</h3><p>เจ้าหน้าที่ถือเครื่องสำรวจรังสี และติดเครื่องวัดรังสีประจำตัว (OSL) ตลอดการทำงาน</p></div>
+        <div><h3 data-en="Radiation survey at every room entry">ตรวจวัดรังสีทุกครั้งที่เข้าห้องฉาย</h3><p data-en="Staff carry a survey meter and wear a personal dosimeter (OSL) throughout their work.">เจ้าหน้าที่ถือเครื่องสำรวจรังสี และติดเครื่องวัดรังสีประจำตัว (OSL) ตลอดการทำงาน</p></div>
       </div>
       <div class="safe-item">
         <span class="safe-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V10l7-5 7 5v11"/><path d="M9 21v-6h6v6"/></svg></span>
-        <div><h3>อยู่ภายใต้การกำกับดูแล</h3><p>การใช้แหล่งรังสีได้รับอนุญาตและอยู่ภายใต้การกำกับของสำนักงานปรมาณูเพื่อสันติ (ปส.)</p></div>
+        <div><h3 data-en="Licensed and regulated">อยู่ภายใต้การกำกับดูแล</h3><p data-en="Use of the radiation source is licensed and regulated by the Office of Atoms for Peace (OAP).">การใช้แหล่งรังสีได้รับอนุญาตและอยู่ภายใต้การกำกับของสำนักงานปรมาณูเพื่อสันติ (ปส.)</p></div>
       </div>
     </div>
   </div>
 </section>
 
 <!-- STANDARDS -->
-<section class="sec" id="standards" data-name="มาตรฐาน" style="padding-top:0">
+<section class="sec" id="standards" data-name="มาตรฐาน" style="padding-top:0" data-en-name="Standards">
   <div class="wrap">
     <div class="sec-head">
-      <h2><span class="serif">Certification</span>มาตรฐานและการรับรอง</h2>
+      <h2 data-en="&lt;span class=&quot;serif&quot;&gt;Certification&lt;/span&gt;Standards and certification"><span class="serif">Certification</span>มาตรฐานและการรับรอง</h2>
     </div>
     <div class="std">
       <article class="std-card" data-cert="iso13485">
         <span class="std-num">ISO 13485</span>
-        <span class="std-name">ระบบบริหารคุณภาพสำหรับเครื่องมือแพทย์</span>
-        <p>มาตรฐานที่ผู้ผลิตเครื่องมือแพทย์ใช้ประเมินผู้ให้บริการทำให้ปราศจากเชื้อ</p>
+        <span class="std-name" data-en="Quality management system for medical devices">ระบบบริหารคุณภาพสำหรับเครื่องมือแพทย์</span>
+        <p data-en="The standard medical device manufacturers use to assess sterilization service providers.">มาตรฐานที่ผู้ผลิตเครื่องมือแพทย์ใช้ประเมินผู้ให้บริการทำให้ปราศจากเชื้อ</p>
       </article>
       <article class="std-card" data-cert="iso9001">
         <span class="std-num">ISO 9001</span>
-        <span class="std-name">ระบบบริหารงานคุณภาพ</span>
-        <p>งานบริการทำตามขั้นตอนที่กำหนดเป็นเอกสาร ตรวจสอบย้อนกลับได้ทุกงาน</p>
+        <span class="std-name" data-en="Quality management system">ระบบบริหารงานคุณภาพ</span>
+        <p data-en="Services follow documented procedures, and every job is traceable.">งานบริการทำตามขั้นตอนที่กำหนดเป็นเอกสาร ตรวจสอบย้อนกลับได้ทุกงาน</p>
       </article>
     </div>
     <p class="std-note">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-      <span>ได้รับการรับรองและตรวจติดตามจากหน่วยรับรองภายนอกทุกปี</span>
+      <span data-en="Certified and audited by external certification bodies every year.">ได้รับการรับรองและตรวจติดตามจากหน่วยรับรองภายนอกทุกปี</span>
     </p>
   </div>
 </section>
 
 <!-- GALLERY -->
-<section class="sec" id="gallery" data-name="ภาพบรรยากาศ" style="padding-top:0">
+<section class="sec" id="gallery" data-name="ภาพบรรยากาศ" style="padding-top:0" data-en-name="Facility">
   <div class="wrap">
     <div class="sec-head">
-      <h2><span class="serif">Facility</span>ภายในศูนย์ฉายรังสี</h2>
+      <h2 data-en="&lt;span class=&quot;serif&quot;&gt;Facility&lt;/span&gt;Inside the irradiation center"><span class="serif">Facility</span>ภายในศูนย์ฉายรังสี</h2>
     </div>
     <div class="gallery">
       <figure class="ph big" data-photo="building">
         <span class="ph-art"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 56h52"/><path d="M10 56V26l22-14 22 14v30"/><path d="M26 56V40h12v16"/><circle cx="32" cy="27" r="4"/></svg></span>
-        <figcaption>อาคารเครื่องฉายรังสีแกมมา</figcaption>
+        <figcaption data-en="Gamma irradiator building">อาคารเครื่องฉายรังสีแกมมา</figcaption>
       </figure>
       <figure class="ph" data-photo="control">
         <span class="ph-art"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="8" y="12" width="48" height="30" rx="3"/><path d="M24 52h16M32 42v10"/><path d="M14 32l8-8 6 5 8-10 8 6 6-4"/></svg></span>
-        <figcaption>ห้องควบคุม</figcaption>
+        <figcaption data-en="Control room">ห้องควบคุม</figcaption>
       </figure>
       <figure class="ph" data-photo="carrier">
         <span class="ph-art"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="16" y="8" width="32" height="48" rx="2"/><path d="M16 24h32M16 40h32"/><path d="M32 4v4"/></svg></span>
-        <figcaption>ตู้ฉายบรรจุสินค้า</figcaption>
+        <figcaption data-en="Product carriers">ตู้ฉายบรรจุสินค้า</figcaption>
       </figure>
       <figure class="ph" data-photo="dosimetry">
         <span class="ph-art"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M24 6h16M28 6v18L14 50a4 4 0 0 0 3.5 6h29a4 4 0 0 0 3.5-6L36 24V6"/><path d="M19 42h26"/></svg></span>
-        <figcaption>ห้องปฏิบัติการดอซิมิเตอร์</figcaption>
+        <figcaption data-en="Dosimetry laboratory">ห้องปฏิบัติการดอซิมิเตอร์</figcaption>
       </figure>
       <figure class="ph" data-photo="loading">
         <span class="ph-art"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="10" y="18" width="20" height="20"/><rect x="34" y="18" width="20" height="20"/><rect x="22" y="2" width="20" height="16"/><path d="M6 42h52M10 42v8M32 42v8M54 42v8"/></svg></span>
-        <figcaption>พื้นที่รับส่งสินค้า</figcaption>
+        <figcaption data-en="Loading area">พื้นที่รับส่งสินค้า</figcaption>
       </figure>
     </div>
   </div>
 </section>
 
 <!-- RESEARCH -->
-<section class="sec" id="research" data-name="งานวิจัย" style="padding-top:0">
+<section class="sec" id="research" data-name="งานวิจัย" style="padding-top:0" data-en-name="Research">
   <div class="wrap">
     <div class="sec-head">
-      <h2><span class="serif">Innovation</span>งานวิจัยและนวัตกรรมจากทีม</h2>
-      <p>ทีมวิศวกรของฝ่ายพัฒนาเครื่องมือเพื่อให้การฉายรังสีแม่นยำและสม่ำเสมอขึ้น</p>
+      <h2 data-en="&lt;span class=&quot;serif&quot;&gt;Innovation&lt;/span&gt;Research and innovation from our team"><span class="serif">Innovation</span>งานวิจัยและนวัตกรรมจากทีม</h2>
+      <p data-en="Our engineers build tools that make irradiation more accurate and more uniform.">ทีมวิศวกรของฝ่ายพัฒนาเครื่องมือเพื่อให้การฉายรังสีแม่นยำและสม่ำเสมอขึ้น</p>
     </div>
     <div class="rs">
       <article class="card">
-        <span class="status done">ยื่นขอรับสิทธิบัตรแล้ว</span>
-        <h3>อุปกรณ์หมุนภาชนะบรรจุสินค้า</h3>
-        <p>กลไกหมุนกล่องสินค้าระหว่างฉาย ให้ปริมาณรังสีภายในกล่องสม่ำเสมอขึ้น</p>
+        <span class="status done" data-en="Patent filed">ยื่นขอรับสิทธิบัตรแล้ว</span>
+        <h3 data-en="Product container rotating device">อุปกรณ์หมุนภาชนะบรรจุสินค้า</h3>
+        <p data-en="Rotates product boxes during irradiation for a more uniform dose inside each box.">กลไกหมุนกล่องสินค้าระหว่างฉาย ให้ปริมาณรังสีภายในกล่องสม่ำเสมอขึ้น</p>
       </article>
       <article class="card">
-        <span class="status">อยู่ระหว่างพัฒนา</span>
-        <h3>AI ช่วยคำนวณเวลาฉายรังสี</h3>
-        <p>ใช้ข้อมูลการฉายย้อนหลังทำนายเวลาฉายและปริมาณรังสี ลดงานคำนวณด้วยมือ</p>
+        <span class="status" data-en="In development">อยู่ระหว่างพัฒนา</span>
+        <h3 data-en="AI-assisted irradiation time">AI ช่วยคำนวณเวลาฉายรังสี</h3>
+        <p data-en="Uses past irradiation records to predict irradiation time and dose, reducing manual calculation.">ใช้ข้อมูลการฉายย้อนหลังทำนายเวลาฉายและปริมาณรังสี ลดงานคำนวณด้วยมือ</p>
       </article>
       <article class="card">
-        <span class="status">แนวทางวิจัย</span>
-        <h3>อนุภาคเงินนาโนจากโปรตีนไหมไทย</h3>
-        <p>ใช้รังสีแกมมาสังเคราะห์อนุภาคเงินนาโนจากเซริซินในไหมไทย</p>
+        <span class="status" data-en="Research direction">แนวทางวิจัย</span>
+        <h3 data-en="Silver nanoparticles from Thai silk protein">อนุภาคเงินนาโนจากโปรตีนไหมไทย</h3>
+        <p data-en="Gamma-radiation synthesis of silver nanoparticles using sericin from Thai silk.">ใช้รังสีแกมมาสังเคราะห์อนุภาคเงินนาโนจากเซริซินในไหมไทย</p>
       </article>
     </div>
   </div>
 </section>
 
 <!-- FAQ -->
-<section class="sec" id="faq" data-name="คำถามที่พบบ่อย" style="padding-top:0">
+<section class="sec" id="faq" data-name="คำถามที่พบบ่อย" style="padding-top:0" data-en-name="FAQ">
   <div class="wrap">
     <div class="sec-head">
-      <h2><span class="serif">FAQ</span>คำถามที่พบบ่อย</h2>
+      <h2 data-en="&lt;span class=&quot;serif&quot;&gt;FAQ&lt;/span&gt;Frequently asked questions"><span class="serif">FAQ</span>คำถามที่พบบ่อย</h2>
     </div>
     <div class="faq">
       <details open>
-        <summary><span>อาหารที่ผ่านการฉายรังสีมีรังสีตกค้างไหม</span><i aria-hidden="true"></i></summary>
-        <div class="ans">ไม่มี รังสีแกมมาผ่านสินค้าไปเหมือนแสงผ่านกระจก พลังงานไม่สูงพอทำให้สินค้ากลายเป็นสารกัมมันตรังสี เปรียบได้กับกระเป๋าที่ผ่านเครื่องเอกซเรย์ที่สนามบิน</div>
+        <summary><span data-en="Does irradiated food become radioactive?">อาหารที่ผ่านการฉายรังสีมีรังสีตกค้างไหม</span><i aria-hidden="true"></i></summary>
+        <div class="ans" data-en="No. Gamma rays pass through products much like light through glass, and their energy is too low to make anything radioactive. It is like luggage passing through an airport X-ray scanner.">ไม่มี รังสีแกมมาผ่านสินค้าไปเหมือนแสงผ่านกระจก พลังงานไม่สูงพอทำให้สินค้ากลายเป็นสารกัมมันตรังสี เปรียบได้กับกระเป๋าที่ผ่านเครื่องเอกซเรย์ที่สนามบิน</div>
       </details>
       <details>
-        <summary><span>ต้องแกะบรรจุภัณฑ์ก่อนฉายไหม</span><i aria-hidden="true"></i></summary>
-        <div class="ans">ไม่ต้อง รังสีทะลุผ่านกล่องได้ จึงฉายในบรรจุภัณฑ์สุดท้ายที่ปิดผนึกแล้ว ช่วยลดโอกาสปนเปื้อนซ้ำ ควรใช้บรรจุภัณฑ์ที่ทนรังสีได้ตามปริมาณที่ฉาย</div>
+        <summary><span data-en="Do products have to be unpacked?">ต้องแกะบรรจุภัณฑ์ก่อนฉายไหม</span><i aria-hidden="true"></i></summary>
+        <div class="ans" data-en="No. Radiation passes through boxes, so products are irradiated in their final sealed packaging, which also prevents recontamination. Use packaging that can withstand the dose applied.">ไม่ต้อง รังสีทะลุผ่านกล่องได้ จึงฉายในบรรจุภัณฑ์สุดท้ายที่ปิดผนึกแล้ว ช่วยลดโอกาสปนเปื้อนซ้ำ ควรใช้บรรจุภัณฑ์ที่ทนรังสีได้ตามปริมาณที่ฉาย</div>
       </details>
       <details>
-        <summary><span>รสชาติและคุณค่าทางอาหารเปลี่ยนไปไหม</span><i aria-hidden="true"></i></summary>
-        <div class="ans">ที่ปริมาณรังสีที่ใช้ทั่วไป การเปลี่ยนแปลงมีน้อย ใกล้เคียงหรือน้อยกว่าการแปรรูปด้วยความร้อน องค์การอนามัยโลก (WHO) FAO และ IAEA ยืนยันความปลอดภัยของอาหารฉายรังสี</div>
+        <summary><span data-en="Does it change taste or nutritional value?">รสชาติและคุณค่าทางอาหารเปลี่ยนไปไหม</span><i aria-hidden="true"></i></summary>
+        <div class="ans" data-en="At the doses normally used, changes are small — similar to or less than heat processing. The World Health Organization (WHO), FAO and IAEA have confirmed that irradiated food is safe.">ที่ปริมาณรังสีที่ใช้ทั่วไป การเปลี่ยนแปลงมีน้อย ใกล้เคียงหรือน้อยกว่าการแปรรูปด้วยความร้อน องค์การอนามัยโลก (WHO) FAO และ IAEA ยืนยันความปลอดภัยของอาหารฉายรังสี</div>
       </details>
       <details>
-        <summary><span>อาหารฉายรังสีต้องติดฉลากอย่างไร</span><i aria-hidden="true"></i></summary>
-        <div class="ans">อาหารที่ผ่านการฉายรังสีต้องแสดงข้อความและสัญลักษณ์บนฉลากตามประกาศกระทรวงสาธารณสุข เจ้าหน้าที่ให้คำแนะนำได้เมื่อยื่นคำขอ</div>
+        <summary><span data-en="How must irradiated food be labelled?">อาหารฉายรังสีต้องติดฉลากอย่างไร</span><i aria-hidden="true"></i></summary>
+        <div class="ans" data-en="Irradiated food must carry the statement and symbol required by Thailand’s Ministry of Public Health. Our staff can advise you when you submit a request.">อาหารที่ผ่านการฉายรังสีต้องแสดงข้อความและสัญลักษณ์บนฉลากตามประกาศกระทรวงสาธารณสุข เจ้าหน้าที่ให้คำแนะนำได้เมื่อยื่นคำขอ</div>
       </details>
       <details>
-        <summary><span>ส่งตัวอย่างงานวิจัยปริมาณน้อยได้ไหม</span><i aria-hidden="true"></i></summary>
-        <div class="ans">ได้ แจ้งชนิดตัวอย่าง จำนวน และปริมาณรังสีที่ต้องการ เจ้าหน้าที่จะช่วยวางแผนการฉายและการวัดปริมาณรังสีให้</div>
+        <summary><span data-en="Can I send small research samples?">ส่งตัวอย่างงานวิจัยปริมาณน้อยได้ไหม</span><i aria-hidden="true"></i></summary>
+        <div class="ans" data-en="Yes. Tell us the sample type, quantity and required dose, and we will help plan the irradiation and the dose measurement.">ได้ แจ้งชนิดตัวอย่าง จำนวน และปริมาณรังสีที่ต้องการ เจ้าหน้าที่จะช่วยวางแผนการฉายและการวัดปริมาณรังสีให้</div>
       </details>
       <details>
-        <summary><span>ต้องเตรียมข้อมูลอะไรบ้าง</span><i aria-hidden="true"></i></summary>
-        <div class="ans">ชนิดสินค้า จำนวน ขนาดและน้ำหนักต่อกล่อง วัตถุประสงค์ของการฉาย และปริมาณรังสีที่ต้องการ (ถ้ามี) พร้อมแบบคำขอใช้บริการ</div>
+        <summary><span data-en="What information should I prepare?">ต้องเตรียมข้อมูลอะไรบ้าง</span><i aria-hidden="true"></i></summary>
+        <div class="ans" data-en="Product type, quantity, size and weight per box, purpose of irradiation and required dose (if known), plus the service request form.">ชนิดสินค้า จำนวน ขนาดและน้ำหนักต่อกล่อง วัตถุประสงค์ของการฉาย และปริมาณรังสีที่ต้องการ (ถ้ามี) พร้อมแบบคำขอใช้บริการ</div>
       </details>
       <details>
-        <summary><span>ค่าบริการเท่าไร</span><i aria-hidden="true"></i></summary>
-        <div class="ans">ขึ้นกับจำนวนตู้ฉาย ปริมาณรังสี และชนิดงาน โทรหรือส่งอีเมลสอบถามอัตราล่าสุดได้ที่ช่องทางด้านล่าง</div>
+        <summary><span data-en="How much does it cost?">ค่าบริการเท่าไร</span><i aria-hidden="true"></i></summary>
+        <div class="ans" data-en="It depends on the number of carriers, the dose and the type of job. Call or email us for current rates using the contacts below.">ขึ้นกับจำนวนตู้ฉาย ปริมาณรังสี และชนิดงาน โทรหรือส่งอีเมลสอบถามอัตราล่าสุดได้ที่ช่องทางด้านล่าง</div>
       </details>
     </div>
   </div>
 </section>
 
 <!-- CONTACT -->
-<section class="sec" id="contact" data-name="ติดต่อเรา" style="padding-top:0">
+<section class="sec" id="contact" data-name="ติดต่อเรา" style="padding-top:0" data-en-name="Contact">
   <div class="wrap">
     <div class="contact">
       <div class="contact-grid">
         <div>
-          <h2>ติดต่อขอใช้บริการ</h2>
-          <p class="org">ฝ่ายฉายรังสีแกมมา สถาบันเทคโนโลยีนิวเคลียร์แห่งชาติ (องค์การมหาชน) สาขาคลองห้า</p>
+          <h2 data-en="Request our service">ติดต่อขอใช้บริการ</h2>
+          <p class="org" data-en="Gamma Irradiation Division, Thailand Institute of Nuclear Technology (Public Organization), Klong 5 Branch">ฝ่ายฉายรังสีแกมมา สถาบันเทคโนโลยีนิวเคลียร์แห่งชาติ (องค์การมหาชน) สาขาคลองห้า</p>
           <div class="c-actions">
-            <a class="pill pill-light" href="tel:+6624019889,6101" target="_top">โทรเลย</a>
-            <a class="pill pill-ghost" href="mailto:tic@tint.or.th?subject=%E0%B8%AA%E0%B8%AD%E0%B8%9A%E0%B8%96%E0%B8%B2%E0%B8%A1%E0%B8%9A%E0%B8%A3%E0%B8%B4%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%89%E0%B8%B2%E0%B8%A2%E0%B8%A3%E0%B8%B1%E0%B8%87%E0%B8%AA%E0%B8%B5" target="_top">ส่งอีเมล</a>
-            <a class="pill pill-ghost" href="https://www.google.com/maps/search/?api=1&query=%E0%B8%AA%E0%B8%96%E0%B8%B2%E0%B8%9A%E0%B8%B1%E0%B8%99%E0%B9%80%E0%B8%97%E0%B8%84%E0%B9%82%E0%B8%99%E0%B9%82%E0%B8%A5%E0%B8%A2%E0%B8%B5%E0%B8%99%E0%B8%B4%E0%B8%A7%E0%B9%80%E0%B8%84%E0%B8%A5%E0%B8%B5%E0%B8%A2%E0%B8%A3%E0%B9%8C%E0%B9%81%E0%B8%AB%E0%B9%88%E0%B8%87%E0%B8%8A%E0%B8%B2%E0%B8%95%E0%B8%B4+%E0%B8%84%E0%B8%A5%E0%B8%AD%E0%B8%87%E0%B8%AB%E0%B9%89%E0%B8%B2" target="_blank" rel="noopener">เปิดแผนที่</a>
-            <a class="pill pill-ghost" href="https://www.tint.or.th" target="_blank" rel="noopener">เว็บไซต์ สทน.</a>
-            <a class="pill pill-eservice" href="https://eservice.tint.or.th/site/login" target="_blank" rel="noopener">
+            <a class="pill pill-light" href="tel:+6624019889,6101" target="_top" data-en="Call now">โทรเลย</a>
+            <a class="pill pill-ghost" href="mailto:tic@tint.or.th?subject=%E0%B8%AA%E0%B8%AD%E0%B8%9A%E0%B8%96%E0%B8%B2%E0%B8%A1%E0%B8%9A%E0%B8%A3%E0%B8%B4%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%89%E0%B8%B2%E0%B8%A2%E0%B8%A3%E0%B8%B1%E0%B8%87%E0%B8%AA%E0%B8%B5" target="_top" data-en="Send email">ส่งอีเมล</a>
+            <a class="pill pill-ghost" href="https://www.google.com/maps/search/?api=1&query=%E0%B8%AA%E0%B8%96%E0%B8%B2%E0%B8%9A%E0%B8%B1%E0%B8%99%E0%B9%80%E0%B8%97%E0%B8%84%E0%B9%82%E0%B8%99%E0%B9%82%E0%B8%A5%E0%B8%A2%E0%B8%B5%E0%B8%99%E0%B8%B4%E0%B8%A7%E0%B9%80%E0%B8%84%E0%B8%A5%E0%B8%B5%E0%B8%A2%E0%B8%A3%E0%B9%8C%E0%B9%81%E0%B8%AB%E0%B9%88%E0%B8%87%E0%B8%8A%E0%B8%B2%E0%B8%95%E0%B8%B4+%E0%B8%84%E0%B8%A5%E0%B8%AD%E0%B8%87%E0%B8%AB%E0%B9%89%E0%B8%B2" target="_blank" rel="noopener" data-en="Open map">เปิดแผนที่</a>
+            <a class="pill pill-ghost" href="https://www.tint.or.th" target="_blank" rel="noopener" data-en="TINT website">เว็บไซต์ สทน.</a>
+            <a class="pill pill-eservice" href="https://eservice.tint.or.th/site/login" target="_blank" rel="noopener" data-en="
+              &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4&quot;/&gt;&lt;path d=&quot;m10 17 5-5-5-5&quot;/&gt;&lt;path d=&quot;M15 12H3&quot;/&gt;&lt;/svg&gt; Sign in to TINT e-Service">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17 5-5-5-5"/><path d="M15 12H3"/></svg>
               เข้าสู่ระบบ TINT e-Service
             </a>
           </div>
         </div>
         <ul class="c-list">
-          <li><span>ที่อยู่</span><div>37 หมู่ 3 เทคโนธานี ตำบลคลองห้า อำเภอคลองหลวง จังหวัดปทุมธานี 12120</div></li>
-          <li><span>โทรศัพท์</span><div><a href="tel:+6624019889,6101" target="_top">02 401 9889</a> <span class="nw">ต่อ 6101–6103</span></div></li>
-          <li><span>อีเมล</span><div><a href="mailto:tic@tint.or.th" target="_top">tic@tint.or.th</a></div></li>
-          <li><span>บริการออนไลน์</span><div><a href="https://eservice.tint.or.th/site/login" target="_blank" rel="noopener">TINT e-Service</a></div></li>
-          <li><span>เวลาทำการ</span><div>จันทร์–ศุกร์ 08:30–16:30 น.<br>เว้นวันหยุดราชการ</div></li>
+          <li><span data-en="Address">ที่อยู่</span><div data-en="37 Moo 3, Technopolis, Klong 5, Klong Luang, Pathum Thani 12120, Thailand">37 หมู่ 3 เทคโนธานี ตำบลคลองห้า อำเภอคลองหลวง จังหวัดปทุมธานี 12120</div></li>
+          <li><span data-en="Phone">โทรศัพท์</span><div><a href="tel:+6624019889,6101" target="_top">02 401 9889</a> <span class="nw" data-en="ext. 6101–6103">ต่อ 6101–6103</span></div></li>
+          <li><span data-en="Email">อีเมล</span><div><a href="mailto:tic@tint.or.th" target="_top">tic@tint.or.th</a></div></li>
+          <li><span data-en="Online services">บริการออนไลน์</span><div><a href="https://eservice.tint.or.th/site/login" target="_blank" rel="noopener">TINT e-Service</a></div></li>
+          <li><span data-en="Office hours">เวลาทำการ</span><div data-en="Mon–Fri 08:30–16:30&lt;br&gt;Closed on public holidays">จันทร์–ศุกร์ 08:30–16:30 น.<br>เว้นวันหยุดราชการ</div></li>
         </ul>
       </div>
     </div>
@@ -1077,22 +1093,64 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 
 <footer>
   <div class="wrap">
-    <span>ฝ่ายฉายรังสีแกมมา สถาบันเทคโนโลยีนิวเคลียร์แห่งชาติ (องค์การมหาชน)</span>
-    <span>สาขาคลองห้า ปทุมธานี</span>
+    <span data-en="Gamma Irradiation Division, Thailand Institute of Nuclear Technology (Public Organization)">ฝ่ายฉายรังสีแกมมา สถาบันเทคโนโลยีนิวเคลียร์แห่งชาติ (องค์การมหาชน)</span>
+    <span data-en="Klong 5 Branch, Pathum Thani">สาขาคลองห้า ปทุมธานี</span>
   </div>
 </footer>
 
 <div class="bbar" id="bbar">
-  <a class="pill pill-dark" href="tel:+6624019889,6101" target="_top">โทรสอบถาม</a>
-  <a class="pill pill-ghost" href="#contact">ช่องทางติดต่อ</a>
+  <a class="pill pill-dark" href="tel:+6624019889,6101" target="_top" data-en="Call us">โทรสอบถาม</a>
+  <a class="pill pill-ghost" href="#contact" data-en="Contact">ช่องทางติดต่อ</a>
 </div>
-<button class="totop" id="totop" type="button" aria-label="กลับขึ้นด้านบน">
+<button class="totop" id="totop" type="button" aria-label="กลับขึ้นด้านบน" data-en-aria-label="Back to top">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
 </button>
 
 <script>
 /* ลิงก์ Web app ของ Apps Script (ลงท้าย /exec) ที่ส่งข้อมูลฉลากมาให้หน้านี้ */
 const API_URL = 'https://script.google.com/macros/s/AKfycbzGx688iNhibdEmJVz8uwMVhPVNSD5Zs5UeTArIwIRwU0U8OjRPH9uiUgRyMxYIShFx/exec';
+</script>
+<script>
+/* ---------- ภาษาไทย / English ----------
+   ข้อความภาษาอังกฤษของแต่ละส่วนอยู่ใน data-en (และ data-en-aria-label, data-en-title ฯลฯ ของ attribute)
+   แก้ข้อความไทยในหน้าเมื่อไร ให้แก้ data-en ของ element เดียวกันด้วย
+   ส่วนที่สร้างด้วยสคริปต์ใช้ T('ไทย','English') และวาดใหม่เมื่อเกิด event 'langchange' */
+(function(){
+  const ORIG = new WeakMap(), ATTRS = ['aria-label', 'title', 'placeholder', 'alt', 'content', 'name'];
+  const ORIGA = {}; ATTRS.forEach(a => { ORIGA[a] = new WeakMap(); });
+  function apply(lang){
+    document.querySelectorAll('[data-en]').forEach(el => {
+      if (!ORIG.has(el)) ORIG.set(el, el.innerHTML);
+      el.innerHTML = lang === 'en' ? el.getAttribute('data-en') : ORIG.get(el);
+    });
+    ATTRS.forEach(a => {
+      const real = a === 'name' ? 'data-name' : a;
+      document.querySelectorAll('[data-en-' + a + ']').forEach(el => {
+        if (!ORIGA[a].has(el)) ORIGA[a].set(el, el.getAttribute(real));
+        el.setAttribute(real, lang === 'en' ? el.getAttribute('data-en-' + a) : ORIGA[a].get(el));
+      });
+    });
+  }
+  const btn = document.getElementById('langBtn');
+  function paint(){
+    btn.querySelector('span').textContent = LANG === 'en' ? 'ไทย' : 'EN';
+    btn.setAttribute('aria-label', LANG === 'en' ? 'เปลี่ยนเป็นภาษาไทย' : 'Switch to English');
+    btn.lang = LANG === 'en' ? 'th' : 'en';
+  }
+  window.setLang = function(lang){
+    lang = lang === 'en' ? 'en' : 'th';
+    if (lang === window.LANG) return;
+    window.LANG = lang; document.documentElement.lang = lang;
+    try { localStorage.setItem('gamma-lang', lang); } catch (e) {}
+    try { const u = new URL(location.href); if (u.searchParams.has('lang')) { u.searchParams.set('lang', lang); history.replaceState(null, '', u); } } catch (e) {}
+    apply(lang); paint();
+    window.dispatchEvent(new CustomEvent('langchange', { detail: lang }));
+    if (lang === 'th' && window.keepTogether) keepTogether(document.body);
+  };
+  btn.addEventListener('click', () => setLang(LANG === 'en' ? 'th' : 'en'));
+  if (LANG === 'en') apply('en');
+  paint();
+})();
 </script>
 <script>
 /* รูปในหัวข้อ "ภายในศูนย์ฉายรังสี": ใส่ลิงก์รูป (https://...) หรือ data:image/... ในเครื่องหมาย '' ช่องที่ว่างจะแสดงภาพประกอบแทน */
@@ -1108,7 +1166,13 @@ window.CERTS = {
     validUntil: '19 ธ.ค. 2571',
     status: '',
     file: 'certs/BSI-ISO13485-MD775859.pdf',
-    verify: 'https://www.bsigroup.com/ClientDirectory'
+    verify: 'https://www.bsigroup.com/ClientDirectory',
+    en: {   /* ข้อความภาษาอังกฤษ (ช่องที่ไม่ใส่จะใช้ค่าเดียวกับภาษาไทย) */
+      standard: 'ISO 13485:2016 and EN ISO 13485:2016',
+      scope: 'Contract gamma and electron beam irradiation sterilization service in accordance with EN ISO 11137-1:2015, and microbiological laboratory testing services associated with contract sterilization',
+      since: '20 Dec 2022',
+      validUntil: '19 Dec 2028'
+    }
   },
   iso9001: {
     standard: 'ISO 9001:2015',
@@ -1119,7 +1183,11 @@ window.CERTS = {
     validUntil: '',
     status: 'ได้รับการรับรอง ผ่านการตรวจประเมินต่ออายุเมื่อ 3 ส.ค. 2569',
     file: '',
-    verify: ''
+    verify: '',
+    en: {
+      scope: 'Gamma irradiation (foods, cosmetics, medical instruments and herbals), electron beam and X-ray irradiation at the Klong 5 center',
+      status: 'Certified; passed the renewal audit on 3 Aug 2026'
+    }
   }
 };
 window.PHOTOS = {
@@ -1145,14 +1213,21 @@ window.PHOTOS = {
   const retry = document.getElementById('retry');
   sec.hidden = false;
 
+  let lastNotice = null, lastL = null;
+  // text = ['ไทย', 'English'] หรือข้อความจากระบบ (string)
   function showNotice(text, canRetry){
+    lastNotice = [text, canRetry];
     loading.hidden = true;
-    document.getElementById('noticeText').textContent = text;
+    document.getElementById('noticeText').textContent = Array.isArray(text) ? T(text[0], text[1]) : text;
     retry.hidden = !canRetry;
     notice.hidden = false;
   }
+  window.addEventListener('langchange', () => {
+    if (lastL) render(lastL);
+    else if (lastNotice && !notice.hidden) showNotice(lastNotice[0], lastNotice[1]);
+  });
 
-  if (!job || !box) { showNotice('ลิงก์ไม่ครบ ต้องมีทั้งรหัสงานและเลขกล่อง'); return; }
+  if (!job || !box) { showNotice(['ลิงก์ไม่ครบ ต้องมีทั้งรหัสงานและเลขกล่อง', 'Incomplete link: it needs both a job code and a box number.']); return; }
 
   function load(){
     notice.hidden = true;
@@ -1166,30 +1241,30 @@ window.PHOTOS = {
       .then(r => r.json())
       .then(d => {
         clearTimeout(timer);
-        if (d && d.ok && d.label) { loading.hidden = true; render(d.label); }
-        else showNotice((d && d.notice) || 'ไม่พบข้อมูลกล่องนี้');
+        if (d && d.ok && d.label) { loading.hidden = true; lastL = d.label; render(d.label); }
+        else showNotice((d && d.notice) || ['ไม่พบข้อมูลกล่องนี้', 'No record was found for this box.']);
       })
-      .catch(() => { clearTimeout(timer); showNotice('โหลดข้อมูลไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วลองอีกครั้ง', true); });
+      .catch(() => { clearTimeout(timer); showNotice(['โหลดข้อมูลไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วลองอีกครั้ง', 'Could not load the data. Check your internet connection and try again.'], true); });
   }
   retry.addEventListener('click', load);
   load();
 
 function render(L){
-  document.title = 'กล่องที่ ' + L.box + ' | Job ' + L.jobNo + ' | สทน.';
+  document.title = T('กล่องที่ ' + L.box + ' | Job ' + L.jobNo + ' | สทน.', 'Box ' + L.box + ' | Job ' + L.jobNo + ' | TINT');
   // แบบฉลาก: general = สมุนไพร/ทั่วไป, food = อาหาร (Radura), medical = เครื่องมือแพทย์ (STERILE), fruit = ผลไม้ส่งออก
   const type = ['general', 'food', 'medical', 'fruit'].includes(L.type) ? L.type : 'general';
   const card = document.getElementById('lblCard');
   card.dataset.type = type;
   card.hidden = false;
-  document.getElementById('lblOf').textContent = 'กล่องที่ ' + L.box + ' จาก ' + L.quantity + ' กล่อง';
+  document.getElementById('lblOf').textContent = T('กล่องที่ ' + L.box + ' จาก ' + L.quantity + ' กล่อง', 'Box ' + L.box + ' of ' + L.quantity);
 
   const st = document.getElementById('lblStatus');
   const ICON_OK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg>';
   const ICON_CAL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg>';
   if (L.status === 'done') {
-    st.className = 'lbl-status done'; st.innerHTML = ICON_OK; st.append('ผ่านการฉายรังสีแกมมาแล้ว'); st.hidden = false;
+    st.className = 'lbl-status done'; st.innerHTML = ICON_OK; st.append(T('ผ่านการฉายรังสีแกมมาแล้ว', 'Gamma irradiated')); st.hidden = false;
   } else if (L.status === 'planned') {
-    st.className = 'lbl-status planned'; st.innerHTML = ICON_CAL; st.append('กำหนดฉายรังสี ' + L.date); st.hidden = false;
+    st.className = 'lbl-status planned'; st.innerHTML = ICON_CAL; st.append(T('กำหนดฉายรังสี ' + L.date, 'Scheduled for irradiation on ' + L.date)); st.hidden = false;
   }
 
   drawSticker(L, type);
@@ -1223,21 +1298,21 @@ function renderCert(L){
   req.hidden = !cq;
   if (cq) {
     tag.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 14l2 2 4-4"/></svg>';
-    tag.append(all ? 'ขอใบรับรองทั้งหมด' : 'กล่องนี้ขอใบรับรอง');
+    tag.append(all ? T('ขอใบรับรองทั้งหมด', 'Certificate for all boxes') : T('กล่องนี้ขอใบรับรอง', 'Certificate requested for this box'));
     req.textContent = '';
-    if (all) { req.append(el('b', '', 'ขอใบรับรองทั้งหมด')); req.append(' (' + fmtN(L.quantity) + ' กล่อง)'); }
-    else { req.append(el('b', '', 'กล่องนี้ขอใบรับรอง')); req.append(' (ขอกล่องที่ 1–' + fmtN(raw.boxes) + ' จาก ' + fmtN(L.quantity) + ' กล่อง)'); }
+    if (all) { req.append(el('b', '', T('ขอใบรับรองทั้งหมด', 'Certificate for all boxes'))); req.append(' (' + fmtN(L.quantity) + T(' กล่อง)', ' boxes)')); }
+    else { req.append(el('b', '', T('กล่องนี้ขอใบรับรอง', 'Certificate requested for this box'))); req.append(T(' (ขอกล่องที่ 1–' + fmtN(raw.boxes) + ' จาก ' + fmtN(L.quantity) + ' กล่อง)', ' (boxes 1–' + fmtN(raw.boxes) + ' of ' + fmtN(L.quantity) + ')')); }
   }
   wait.hidden = certs.length > 0;
 
   certs.forEach((c, ci) => {
     const item = el('div', 'cert-item');
     const meta = el('p', 'cert-meta');
-    meta.append('เลขที่ ', el('b', '', c.ref || '-'));
-    if (c.issued) meta.append(' · ออกวันที่ ', el('b', '', c.issued));
+    meta.append(T('เลขที่ ', 'No. '), el('b', '', c.ref || '-'));
+    if (c.issued) meta.append(T(' · ออกวันที่ ', ' · issued '), el('b', '', c.issued));
     // ใบรับรองใบเดียวอาจครอบคลุมหลาย Job (เช่น 12095.1-12095.2) แสดงให้ลูกค้าเห็นว่ายอดรวมมาจากทุก Job
     if (c.jobText && String(c.jobText) !== String(L.jobNo)) {
-      meta.append(el('br'), 'ครอบคลุม Job No. ', el('b', '', c.jobText));
+      meta.append(el('br'), T('ครอบคลุม Job No. ', 'Covers Job No. '), el('b', '', c.jobText));
     }
     item.append(meta);
 
@@ -1245,31 +1320,31 @@ function renderCert(L){
     const total = lots.reduce((a, r) => a + (Number(r.cartons) || 0), 0);
     const det = el('details');
     if (certs.length === 1 && lots.length <= 6) det.open = true;
-    det.append(el('summary', '', 'ดูเลข Lot (' + lots.length + ' รายการ · ' + fmtN(total) + ' กล่อง)'));
+    det.append(el('summary', '', T('ดูเลข Lot (' + lots.length + ' รายการ · ' + fmtN(total) + ' กล่อง)', 'View lot numbers (' + lots.length + ' lots · ' + fmtN(total) + ' boxes)')));
 
     const products = Array.from(new Set(lots.map(r => (r.product || '').trim()).filter(Boolean)));
     if (products.length === 1) {
-      const p = el('p', 'cert-prod'); p.append('สินค้า ', el('b', '', products[0])); det.append(p);
+      const p = el('p', 'cert-prod'); p.append(T('สินค้า ', 'Product '), el('b', '', products[0])); det.append(p);
     }
     let find = null;
     if (lots.length > 12) {
       find = el('input', 'cert-find');
-      find.type = 'search'; find.placeholder = 'ค้นหาเลข Lot'; find.autocomplete = 'off';
-      find.setAttribute('aria-label', 'ค้นหาเลข Lot ในใบรับรอง ' + (c.ref || ''));
+      find.type = 'search'; find.placeholder = T('ค้นหาเลข Lot', 'Search lot number'); find.autocomplete = 'off';
+      find.setAttribute('aria-label', T('ค้นหาเลข Lot ในใบรับรอง ', 'Search lot numbers in certificate ') + (c.ref || ''));
       det.append(find);
     }
 
     const wrap = el('div', 'cert-lots');
     const tbl = el('table');
     const th = el('thead'), hr = el('tr');
-    hr.append(el('th', 'i', '#'), el('th', '', 'เลข Lot'), el('th', 'n', 'จำนวนกล่อง'));
+    hr.append(el('th', 'i', '#'), el('th', '', T('เลข Lot', 'Lot No.')), el('th', 'n', T('จำนวนกล่อง', 'Boxes')));
     th.append(hr); tbl.append(th);
     const tb = el('tbody');
     let lastProd = null, i = 0;
     lots.forEach(r => {
       const prod = (r.product || '').trim();
       if (products.length > 1 && prod !== lastProd) {
-        const g = el('tr', 'grp'), td = el('td', '', prod || 'ไม่ระบุสินค้า');
+        const g = el('tr', 'grp'), td = el('td', '', prod || T('ไม่ระบุสินค้า', 'Unspecified product'));
         td.colSpan = 3; g.append(td); tb.append(g); lastProd = prod;
       }
       const tr = el('tr');
@@ -1278,10 +1353,10 @@ function renderCert(L){
       tb.append(tr);
     });
     tbl.append(tb);
-    const tf = el('tfoot'), fr = el('tr'), ft = el('td', '', 'รวม');
+    const tf = el('tfoot'), fr = el('tr'), ft = el('td', '', T('รวม', 'Total'));
     ft.colSpan = 2; fr.append(ft, el('td', 'n', fmtN(total))); tf.append(fr); tbl.append(tf);
     wrap.append(tbl);
-    const none = el('p', 'cert-none', 'ไม่พบเลข Lot ที่ค้นหา'); none.hidden = true; wrap.append(none);
+    const none = el('p', 'cert-none', T('ไม่พบเลข Lot ที่ค้นหา', 'No matching lot number')); none.hidden = true; wrap.append(none);
     det.append(wrap);
 
     if (find) find.addEventListener('input', () => {
@@ -1379,7 +1454,7 @@ function drawSticker(L, type){
   if (type === 'fruit') {
     // ฉลากผลไม้ส่งออก: แผ่นเดียวแนวนอน
     box.className = 'sticker';
-    const svg = node(box, 'svg', { viewBox: '0 0 800 500', role: 'img', 'aria-label': 'ฉลากกล่องที่ ' + L.box });
+    const svg = node(box, 'svg', { viewBox: '0 0 800 500', role: 'img', 'aria-label': T('ฉลากกล่องที่ ', 'Label for box ') + L.box });
     img(svg, TIC, 40, 52, 68, 36, 'TIC');
     const h1 = node(svg, 'text', { x: 116, y: 72, 'font-family': SANS, 'font-size': 17, 'font-weight': 700, fill: '#111' }, 'Thai Irradiation Center(TIC),Thailand Institute of Nuclear Technology (TINT)'); h1.dataset.maxw = 530;
     const h2 = node(svg, 'text', { x: 116, y: 95, 'font-family': SANS, 'font-size': 17, 'font-weight': 700, fill: '#111' }, '37 Moo.3 , TECHNOPOLIS, Klong 5 ,Klong Luang, Pathumthani 12120 THAILAND'); h2.dataset.maxw = 545;
@@ -1401,7 +1476,7 @@ function drawSticker(L, type){
 
   // ฉลากทั่วไป / อาหาร / เครื่องมือแพทย์: ครึ่งหนึ่งของแผ่นคู่ แนวตั้ง
   box.className = 'sticker portrait';
-  const svg = node(box, 'svg', { viewBox: '0 0 400 500', role: 'img', 'aria-label': 'ฉลากกล่องที่ ' + L.box });
+  const svg = node(box, 'svg', { viewBox: '0 0 400 500', role: 'img', 'aria-label': T('ฉลากกล่องที่ ', 'Label for box ') + L.box });
   img(svg, TIC, 24, 24, 72, 38, 'TIC');
   img(svg, TINT, 272, 16, 100, 62, 'TINT');
   if (type === 'medical') {
@@ -1489,29 +1564,33 @@ keepTogether(document.body);
   function setMenu(open){
     document.body.classList.toggle('menu-open', open);
     btn.setAttribute('aria-expanded', open);
-    btn.setAttribute('aria-label', open ? 'ปิดเมนู' : 'เปิดเมนู');
+    btn.setAttribute('aria-label', open ? T('ปิดเมนู', 'Close menu') : T('เปิดเมนู', 'Open menu'));
   }
   btn.addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
   document.querySelectorAll('#mobileMenu a').forEach(a => a.addEventListener('click', () => setMenu(false)));
 
   /* ---------- certificate details (see CERTS at the bottom of the page) ---------- */
-  document.querySelectorAll('[data-cert]').forEach(card => {
-    const c = (window.CERTS || {})[card.dataset.cert] || {};
-    const rows = [['มาตรฐาน', c.standard], ['หน่วยรับรอง', c.body], ['เลขที่ใบรับรอง', c.number], ['ขอบข่าย', c.scope],
-                  ['รับรองครั้งแรก', c.since], ['ใช้ได้ถึง', c.validUntil], ['สถานะ', c.status]].filter(r => String(r[1] || '').trim());
+  function renderCerts(){ document.querySelectorAll('[data-cert]').forEach(card => {
+    card.querySelectorAll('.std-meta, .std-btns').forEach(n => n.remove());
+    const c0 = (window.CERTS || {})[card.dataset.cert] || {};
+    const c = LANG === 'en' ? Object.assign({}, c0, c0.en || {}) : c0;
+    const rows = [[T('มาตรฐาน', 'Standard'), c.standard], [T('หน่วยรับรอง', 'Certification body'), c.body], [T('เลขที่ใบรับรอง', 'Certificate No.'), c.number], [T('ขอบข่าย', 'Scope'), c.scope],
+                  [T('รับรองครั้งแรก', 'First certified'), c.since], [T('ใช้ได้ถึง', 'Valid until'), c.validUntil], [T('สถานะ', 'Status'), c.status]].filter(r => String(r[1] || '').trim());
     if (rows.length) {
       const dl = document.createElement('dl'); dl.className = 'std-meta';
       rows.forEach(([k, v]) => { const d = document.createElement('div'); const dt = document.createElement('dt'); dt.textContent = k; const dd = document.createElement('dd'); dd.textContent = v; d.append(dt, dd); dl.appendChild(d); });
       card.appendChild(dl);
     }
-    const btns = [[c.file, 'ดูใบรับรอง'], [c.verify, 'ตรวจสอบกับหน่วยรับรอง']].filter(b => String(b[0] || '').trim());
+    const btns = [[c.file, T('ดูใบรับรอง', 'View certificate')], [c.verify, T('ตรวจสอบกับหน่วยรับรอง', 'Verify with the certification body')]].filter(b => String(b[0] || '').trim());
     if (btns.length) {
       const row = document.createElement('div'); row.className = 'std-btns';
       btns.forEach(([href, label]) => { const a = document.createElement('a'); a.className = 'pill pill-ghost'; a.href = href; a.target = '_blank'; a.rel = 'noopener'; a.textContent = label; row.appendChild(a); });
       card.appendChild(row);
     }
     if (window.keepTogether) keepTogether(card);
-  });
+  }); }
+  renderCerts();
+  window.addEventListener('langchange', renderCerts);
 
   /* ---------- photos (see PHOTOS at the bottom of the page) ---------- */
   document.querySelectorAll('[data-photo]').forEach(el => {
@@ -1544,18 +1623,25 @@ keepTogether(document.body);
     totop.classList.toggle('show', past);
   }
   window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('langchange', onScroll);
   window.addEventListener('resize', onScroll);
   onScroll();
   totop.addEventListener('click', () => window.scrollTo({top:0, behavior: reduce ? 'auto' : 'smooth'}));
 
   /* ---------- dose finder ---------- */
   const items = [
-    {c:'หอม กระเทียม', n:'หอม กระเทียม มันฝรั่ง', p:'ยับยั้งการงอก', lo:0.05, hi:0.15, note:'ใช้ปริมาณรังสีต่ำมาก ช่วยให้เก็บได้นานขึ้นโดยไม่แตกหน่อ'},
-    {c:'ผลไม้ส่งออก', n:'ผลไม้สดส่งออก', p:'กำจัดแมลงตามข้อกำหนดกักกันพืช', lo:0.4, hi:1, note:'เช่น มะม่วง ลำไย มังคุด ที่ส่งออกไปสหรัฐอเมริกา ต้องได้รับรังสีไม่ต่ำกว่า 0.4 kGy'},
-    {c:'ข้าว ธัญพืช', n:'ข้าว ธัญพืช ถั่ว', p:'กำจัดแมลงในโรงเก็บ', lo:0.2, hi:1, note:'ทำให้แมลงที่ติดมากับเมล็ดเป็นหมันหรือตาย ลดความเสียหายระหว่างเก็บรักษา'},
-    {c:'อาหารทะเลแช่แข็ง', n:'อาหารทะเลและเนื้อสัตว์แช่แข็ง', p:'ลดเชื้อก่อโรค เช่น ซัลโมเนลลา', lo:1, hi:7, note:'ฉายได้ทั้งที่ยังแช่แข็งอยู่ในบรรจุภัณฑ์'},
-    {c:'เครื่องเทศ สมุนไพร', n:'เครื่องเทศ สมุนไพร ผงแห้ง', p:'ลดจุลินทรีย์และยืดอายุ', lo:5, hi:10, note:'ใช้แทนการรมด้วยสารเคมี และไม่ทำให้กลิ่นหอมระเหยไปเหมือนการใช้ความร้อน'},
-    {c:'เครื่องมือแพทย์', n:'เครื่องมือแพทย์', p:'ทำให้ปราศจากเชื้อ', lo:15, hi:35, note:'ปริมาณรังสีกำหนดจากการตรวจเชื้อตั้งต้น (bioburden) และการทวนสอบตาม ISO 11137 ค่าที่ใช้บ่อยคือ 25 kGy'}
+    {c:'หอม กระเทียม', n:'หอม กระเทียม มันฝรั่ง', p:'ยับยั้งการงอก', lo:0.05, hi:0.15, note:'ใช้ปริมาณรังสีต่ำมาก ช่วยให้เก็บได้นานขึ้นโดยไม่แตกหน่อ',
+     en:{c:'Onion & garlic', n:'Onion, garlic and potato', p:'Sprout inhibition', note:'A very low dose helps them keep longer without sprouting.'}},
+    {c:'ผลไม้ส่งออก', n:'ผลไม้สดส่งออก', p:'กำจัดแมลงตามข้อกำหนดกักกันพืช', lo:0.4, hi:1, note:'เช่น มะม่วง ลำไย มังคุด ที่ส่งออกไปสหรัฐอเมริกา ต้องได้รับรังสีไม่ต่ำกว่า 0.4 kGy',
+     en:{c:'Export fruit', n:'Fresh fruit for export', p:'Insect control for plant quarantine', note:'Mango, longan and mangosteen exported to the United States, for example, must receive at least 0.4 kGy.'}},
+    {c:'ข้าว ธัญพืช', n:'ข้าว ธัญพืช ถั่ว', p:'กำจัดแมลงในโรงเก็บ', lo:0.2, hi:1, note:'ทำให้แมลงที่ติดมากับเมล็ดเป็นหมันหรือตาย ลดความเสียหายระหว่างเก็บรักษา',
+     en:{c:'Rice & grains', n:'Rice, grains and beans', p:'Storage insect control', note:'Sterilizes or kills insects carried in the grain, cutting losses during storage.'}},
+    {c:'อาหารทะเลแช่แข็ง', n:'อาหารทะเลและเนื้อสัตว์แช่แข็ง', p:'ลดเชื้อก่อโรค เช่น ซัลโมเนลลา', lo:1, hi:7, note:'ฉายได้ทั้งที่ยังแช่แข็งอยู่ในบรรจุภัณฑ์',
+     en:{c:'Frozen seafood', n:'Frozen seafood and meat', p:'Pathogen reduction, e.g. Salmonella', note:'Can be irradiated while still frozen in its packaging.'}},
+    {c:'เครื่องเทศ สมุนไพร', n:'เครื่องเทศ สมุนไพร ผงแห้ง', p:'ลดจุลินทรีย์และยืดอายุ', lo:5, hi:10, note:'ใช้แทนการรมด้วยสารเคมี และไม่ทำให้กลิ่นหอมระเหยไปเหมือนการใช้ความร้อน',
+     en:{c:'Spices & herbs', n:'Spices, herbs and dried powders', p:'Microbial reduction and longer shelf life', note:'Replaces chemical fumigation and keeps the aroma that heat treatment would drive off.'}},
+    {c:'เครื่องมือแพทย์', n:'เครื่องมือแพทย์', p:'ทำให้ปราศจากเชื้อ', lo:15, hi:35, note:'ปริมาณรังสีกำหนดจากการตรวจเชื้อตั้งต้น (bioburden) และการทวนสอบตาม ISO 11137 ค่าที่ใช้บ่อยคือ 25 kGy',
+     en:{c:'Medical devices', n:'Medical devices', p:'Sterilization', note:'The dose is set from the initial bioburden and verification under ISO 11137; 25 kGy is common.'}}
   ];
   const MIN = 0.05, MAX = 50;
   const pos = v => (Math.log10(v) - Math.log10(MIN)) / (Math.log10(MAX) - Math.log10(MIN)) * 100;
@@ -1569,26 +1655,33 @@ keepTogether(document.body);
     if (t === 50) s.style.transform = 'translateX(-100%)';
     ticks.appendChild(s);
   });
+  let cur = 0;
+  const tx = (it, k) => LANG === 'en' && it.en ? it.en[k] : it[k];
   function show(i){
+    cur = i;
     const it = items[i];
     chips.querySelectorAll('.chip').forEach((c, k) => c.setAttribute('aria-pressed', k === i));
-    document.getElementById('rName').textContent = it.n;
-    document.getElementById('rPurpose').textContent = it.p;
+    document.getElementById('rName').textContent = tx(it, 'n');
+    document.getElementById('rPurpose').textContent = tx(it, 'p');
     document.getElementById('rRange').innerHTML = fmt(it.lo) + '–' + fmt(it.hi) + '<small>kGy</small>';
     const band = document.getElementById('rBand');
     const a = pos(it.lo), b = pos(it.hi);
     band.style.left = a + '%';
     band.style.width = Math.max(b - a, 2.5) + '%';
-    document.getElementById('rNote').textContent = it.note;
+    document.getElementById('rNote').textContent = tx(it, 'note');
     keepTogether(document.querySelector('.result'));
   }
   items.forEach((it, i) => {
     const c = document.createElement('button');
-    c.type = 'button'; c.className = 'chip'; c.textContent = it.c;
+    c.type = 'button'; c.className = 'chip'; c.textContent = tx(it, 'c');
     c.addEventListener('click', () => show(i));
     chips.appendChild(c);
   });
   show(0);
+  window.addEventListener('langchange', () => {
+    chips.querySelectorAll('.chip').forEach((c, k) => { c.textContent = tx(items[k], 'c'); });
+    show(cur);
+  });
 
   /* ---------- 3D carrier model (carrier3d.html, Batch Mode) ---------- */
   const frame3d = document.getElementById('carrier3d');
@@ -1608,7 +1701,7 @@ keepTogether(document.body);
     [['carrier3d-loop.mp4', 'video/mp4'], ['carrier3d-loop.webm', 'video/webm']].forEach(([src, type]) => {
       const so = document.createElement('source'); so.src = src; so.type = type; v.appendChild(so);
     });
-    v.title = 'วิดีโอจากแบบจำลอง 3 มิติ' + (reason ? ' (' + reason + ')' : '');
+    v.title = T('วิดีโอจากแบบจำลอง 3 มิติ', 'Video of the 3D model') + (reason ? ' (' + reason + ')' : '');
     // วินาทีที่เริ่มรอบ 1–9 ในวิดีโอ (ช่วงตู้เคลื่อนที่เล่นความเร็วจริง ช่วงพักเร่งให้เร็วขึ้น)
     const ROUND_STARTS = [0.0, 11.67, 20.62, 29.58, 38.54, 47.46, 56.42, 65.38, 74.33];
     v.addEventListener('timeupdate', () => {
@@ -1656,7 +1749,7 @@ keepTogether(document.body);
               pine: '#E8C98F', pineTop: '#F1DBA9', pineSide: '#D2AE6E', pineEnd: '#C49A57', gap: '#5E4728', woodEdge: 'rgba(110,78,30,.55)',
               env: '#6E8BFF', ink: '#46566E',
               drumTop: '#3D72D2', drumLid: '#5B8CE2', drumRim: '#1C4495', drumEdge: 'rgba(15,35,80,.55)', rib: 'rgba(10,30,80,.28)' };
-  const unit = () => shape === 'drum' ? 'ถัง' : 'กล่อง';
+  const unit = () => shape === 'drum' ? T('ถัง', 'drums') : T('กล่อง', 'boxes');
   const fmt = n => Math.round(n).toLocaleString('en-US');
   const cm = mm => (Math.round(mm) / 10).toLocaleString('en-US', { maximumFractionDigits: 1 });
   function node(tag, attrs, parent, text){
@@ -1790,9 +1883,9 @@ keepTogether(document.body);
     env([L, 0, 0], [L, 0, H], 1); env([0, W, 0], [0, W, H], 1); env([L, W, 0], [L, W, H], 1);
     env([L, 0, H], [L, W, H], 1); env([0, W, H], [L, W, H], 1);
     const lab = (p, text, rot, anchor) => { const q = pr(...p); node('text', { x: q[0], y: q[1], 'font-size': 64, fill: C.ink, 'text-anchor': anchor || 'middle', 'font-weight': 600, transform: rot ? 'rotate(' + rot + ' ' + q[0] + ' ' + q[1] + ')' : '' }, svg3, text); };
-    lab([L / 2, W + 60, -PB - 70], 'ยาว 120 ซม.', A * 180 / Math.PI);
-    lab([L + 90, W / 2, -PB - 50], 'กว้าง 55 ซม.', -B * 180 / Math.PI);
-    const hp = pr(0, W, H / 2); node('text', { x: hp[0] - 40, y: hp[1], 'font-size': 64, fill: C.env, 'text-anchor': 'middle', 'font-weight': 600, transform: 'rotate(-90 ' + (hp[0] - 40) + ' ' + hp[1] + ')' }, svg3, 'สูงไม่เกิน 120 ซม.');
+    lab([L / 2, W + 60, -PB - 70], T('ยาว 120 ซม.', 'Length 120 cm'), A * 180 / Math.PI);
+    lab([L + 90, W / 2, -PB - 50], T('กว้าง 55 ซม.', 'Width 55 cm'), -B * 180 / Math.PI);
+    const hp = pr(0, W, H / 2); node('text', { x: hp[0] - 40, y: hp[1], 'font-size': 64, fill: C.env, 'text-anchor': 'middle', 'font-weight': 600, transform: 'rotate(-90 ' + (hp[0] - 40) + ' ' + hp[1] + ')' }, svg3, T('สูงไม่เกิน 120 ซม.', 'Max. height 120 cm'));
   }
 
   // ---- top view of one layer
@@ -1814,32 +1907,33 @@ keepTogether(document.body);
       node('circle', { cx: c.x, cy: c.y, r: c.r * 0.78, fill: C.drumLid }, svgT);
       node('circle', { cx: c.x - c.r * 0.42, cy: c.y - c.r * 0.1, r: c.r * 0.13, fill: '#E9EEF8', stroke: C.drumRim, 'stroke-width': 2 }, svgT);
     });
-    node('text', { x: P.L / 2, y: P.W + 70, 'font-size': 56, 'text-anchor': 'middle', fill: C.ink, 'font-weight': 600 }, svgT, 'ยาว 120 ซม.');
-    node('text', { x: -40, y: P.W / 2, 'font-size': 56, 'text-anchor': 'middle', fill: C.ink, 'font-weight': 600, transform: 'rotate(-90 -40 ' + P.W / 2 + ')' }, svgT, 'กว้าง 55 ซม.');
+    node('text', { x: P.L / 2, y: P.W + 70, 'font-size': 56, 'text-anchor': 'middle', fill: C.ink, 'font-weight': 600 }, svgT, T('ยาว 120 ซม.', 'Length 120 cm'));
+    node('text', { x: -40, y: P.W / 2, 'font-size': 56, 'text-anchor': 'middle', fill: C.ink, 'font-weight': 600, transform: 'rotate(-90 -40 ' + P.W / 2 + ')' }, svgT, T('กว้าง 55 ซม.', 'Width 55 cm'));
   }
 
   let lastKey = '';
   function update(){
     const d = read();
-    if (!d) { show(shape === 'drum' ? 'กรอกเส้นผ่านศูนย์กลาง 10–120 ซม. และความสูง 5–120 ซม.' : 'กรอกขนาดกล่องเป็นตัวเลข 5–120 ซม. ทั้ง 3 ช่อง'); return; }
-    const key = shape + d.join('x') + tip.checked;
+    if (!d) { show(shape === 'drum' ? T('กรอกเส้นผ่านศูนย์กลาง 10–120 ซม. และความสูง 5–120 ซม.', 'Enter a diameter of 10–120 cm and a height of 5–120 cm.') : T('กรอกขนาดกล่องเป็นตัวเลข 5–120 ซม. ทั้ง 3 ช่อง', 'Enter all three box dimensions as numbers from 5 to 120 cm.')); return; }
+    const key = LANG + shape + d.join('x') + tip.checked;
     if (key === lastKey) return;
     lastKey = key;
     if (shape === 'drum') return showDrum(d);
     const r = PalletCalc.plan(d, { tip: tip.checked });
     if (!r) {
       const alt = tip.checked ? null : PalletCalc.plan(d, { tip: true });
-      show('กล่องขนาดนี้วางบนพาเลทไม่ได้ ฐานกล่องต้องไม่เกิน 55 × 120 ซม. และสูงไม่เกิน 120 ซม.' + (alt ? ' ลองเลือก “วางตะแคงกล่องได้”' : ' กรุณาติดต่อเจ้าหน้าที่เพื่อจัดการเป็นกรณีพิเศษ'));
+      show(T('กล่องขนาดนี้วางบนพาเลทไม่ได้ ฐานกล่องต้องไม่เกิน 55 × 120 ซม. และสูงไม่เกิน 120 ซม.', 'This box does not fit on the pallet. Its base must be within 55 × 120 cm and its height no more than 120 cm.') + (alt ? T(' ลองเลือก “วางตะแคงกล่องได้”', ' Try ticking “Boxes may lie on their side”.') : T(' กรุณาติดต่อเจ้าหน้าที่เพื่อจัดการเป็นกรณีพิเศษ', ' Please contact us to arrange it as a special case.')));
       return;
     }
     stats(r);
     const rotN = r.rects.filter(b => b.rot).length, mixed = rotN > 0 && rotN < r.rects.length;
-    let note = 'วางได้ชั้นละ ' + fmt(r.perLayer) + ' กล่อง ซ้อน ' + fmt(r.layers) + ' ชั้น สูงรวม ' + cm(r.stackH) + ' ซม. ใช้พื้นที่บนพาเลท ' + cm(r.usedL) + ' × ' + cm(r.usedW) + ' ซม. คิดเป็นปริมาตร ' + Math.round(r.util * 100) + '% ของพื้นที่วางสินค้า';
-    if (mixed) note += ' แต่ละชั้นวางกล่องทั้งแนวยาวและแนวขวาง (สีเข้มคือกล่องที่หมุน 90°)';
-    if (!r.upright) note += ' โดยวางกล่องตะแคงให้ด้าน ' + cm(r.h) + ' ซม. เป็นความสูง';
+    let note = T('วางได้ชั้นละ ' + fmt(r.perLayer) + ' กล่อง ซ้อน ' + fmt(r.layers) + ' ชั้น สูงรวม ' + cm(r.stackH) + ' ซม. ใช้พื้นที่บนพาเลท ' + cm(r.usedL) + ' × ' + cm(r.usedW) + ' ซม. คิดเป็นปริมาตร ' + Math.round(r.util * 100) + '% ของพื้นที่วางสินค้า',
+                 fmt(r.perLayer) + ' boxes per layer, ' + fmt(r.layers) + ' layers, ' + cm(r.stackH) + ' cm high in total. The load covers ' + cm(r.usedL) + ' × ' + cm(r.usedW) + ' cm of the pallet and fills ' + Math.round(r.util * 100) + '% of the available volume.');
+    if (mixed) note += T(' แต่ละชั้นวางกล่องทั้งแนวยาวและแนวขวาง (สีเข้มคือกล่องที่หมุน 90°)', ' Each layer mixes lengthwise and crosswise boxes (darker boxes are turned 90°).');
+    if (!r.upright) note += T(' โดยวางกล่องตะแคงให้ด้าน ' + cm(r.h) + ' ซม. เป็นความสูง', ' Boxes lie on their side so that the ' + cm(r.h) + ' cm side is the height.');
     if (!tip.checked) {
       const alt = PalletCalc.plan(d, { tip: true });
-      if (alt && alt.total > r.total) note += ' · ถ้าวางตะแคงกล่องได้ จะวางได้ ' + fmt(alt.total) + ' กล่องต่อพาเลท';
+      if (alt && alt.total > r.total) note += T(' · ถ้าวางตะแคงกล่องได้ จะวางได้ ' + fmt(alt.total) + ' กล่องต่อพาเลท', ' · If boxes may lie on their side, ' + fmt(alt.total) + ' boxes fit per pallet.');
     }
     $('palNote').textContent = note;
     markPreset();
@@ -1848,20 +1942,21 @@ keepTogether(document.body);
     err.hidden = true; out.style.opacity = '';
     $('sLayer').textContent = fmt(r.perLayer);
     $('sLayers').textContent = fmt(r.layers);
-    $('sStack').textContent = 'สูงรวม ' + cm(r.stackH) + ' ซม.';
+    $('sStack').textContent = T('สูงรวม ' + cm(r.stackH) + ' ซม.', cm(r.stackH) + ' cm high');
     $('sPallet').textContent = fmt(r.total);
     $('sCarrier').textContent = fmt(r.total * PER_CARRIER);
     $('sAll').textContent = fmt(r.total * PER_CARRIER * CARRIERS);
     document.querySelectorAll('#palOut .unit').forEach(u => { u.textContent = unit(); });
     draw3D(r); drawTop(r);
-    $('pal3dCap').textContent = 'ภาพการจัดเรียง ' + fmt(r.layers) + ' ชั้นบนพาเลท (เส้นประคือความสูงสูงสุด 120 ซม.)';
-    $('palTopCap').textContent = 'มุมมองจากด้านบน 1 ชั้น (' + fmt(r.perLayer) + ' ' + unit() + ')';
+    $('pal3dCap').textContent = T('ภาพการจัดเรียง ' + fmt(r.layers) + ' ชั้นบนพาเลท (เส้นประคือความสูงสูงสุด 120 ซม.)', fmt(r.layers) + ' layers on the pallet (dashed lines show the 120 cm height limit)');
+    $('palTopCap').textContent = T('มุมมองจากด้านบน 1 ชั้น (' + fmt(r.perLayer) + ' ' + unit() + ')', 'Top view of one layer (' + fmt(r.perLayer) + ' ' + unit() + ')');
   }
   function showDrum(d){
     const r = PalletCalc.planDrum(d);
-    if (!r) { show(d[0] > 550 ? 'ถังกว้างเกินพาเลท พาเลทกว้าง 55 ซม. วางถังเส้นผ่านศูนย์กลางเกิน 55 ซม. ไม่ได้ (เช่น ถัง 200 ลิตร) กรุณาติดต่อเจ้าหน้าที่เพื่อจัดการเป็นกรณีพิเศษ' : 'ถังสูงเกิน 120 ซม. วางบนพาเลทไม่ได้ กรุณาติดต่อเจ้าหน้าที่เพื่อจัดการเป็นกรณีพิเศษ'); return; }
+    if (!r) { show(d[0] > 550 ? T('ถังกว้างเกินพาเลท พาเลทกว้าง 55 ซม. วางถังเส้นผ่านศูนย์กลางเกิน 55 ซม. ไม่ได้ (เช่น ถัง 200 ลิตร) กรุณาติดต่อเจ้าหน้าที่เพื่อจัดการเป็นกรณีพิเศษ', 'The drum is wider than the pallet. The pallet is 55 cm wide, so drums over 55 cm in diameter (such as 200-litre drums) do not fit. Please contact us to arrange it as a special case.') : T('ถังสูงเกิน 120 ซม. วางบนพาเลทไม่ได้ กรุณาติดต่อเจ้าหน้าที่เพื่อจัดการเป็นกรณีพิเศษ', 'Drums taller than 120 cm do not fit on the pallet. Please contact us to arrange it as a special case.')); return; }
     stats(r);
-    $('palNote').textContent = 'วางได้ชั้นละ ' + fmt(r.perLayer) + ' ถัง' + (r.pattern === 'hex' ? ' แบบสลับฟันปลา' : ' แบบตาราง') + ' ซ้อน ' + fmt(r.layers) + ' ชั้น สูงรวม ' + cm(r.stackH) + ' ซม. ใช้พื้นที่บนพาเลท ' + cm(r.usedL) + ' × ' + cm(r.usedW) + ' ซม. คิดเป็นปริมาตร ' + Math.round(r.util * 100) + '% ของพื้นที่วางสินค้า' + (r.layers > 1 ? ' (การซ้อนถังทำได้เมื่อฝาถังรับน้ำหนักถังด้านบนได้)' : '');
+    $('palNote').textContent = T('วางได้ชั้นละ ' + fmt(r.perLayer) + ' ถัง' + (r.pattern === 'hex' ? ' แบบสลับฟันปลา' : ' แบบตาราง') + ' ซ้อน ' + fmt(r.layers) + ' ชั้น สูงรวม ' + cm(r.stackH) + ' ซม. ใช้พื้นที่บนพาเลท ' + cm(r.usedL) + ' × ' + cm(r.usedW) + ' ซม. คิดเป็นปริมาตร ' + Math.round(r.util * 100) + '% ของพื้นที่วางสินค้า' + (r.layers > 1 ? ' (การซ้อนถังทำได้เมื่อฝาถังรับน้ำหนักถังด้านบนได้)' : ''),
+      fmt(r.perLayer) + ' drums per layer' + (r.pattern === 'hex' ? ' in staggered rows' : ' in a square grid') + ', ' + fmt(r.layers) + ' layers, ' + cm(r.stackH) + ' cm high in total. The load covers ' + cm(r.usedL) + ' × ' + cm(r.usedW) + ' cm of the pallet and fills ' + Math.round(r.util * 100) + '% of the available volume.' + (r.layers > 1 ? ' (Drums can be stacked only if their lids can carry the drums above.)' : ''));
     markPreset();
   }
   function show(msg){
@@ -1899,6 +1994,7 @@ keepTogether(document.body);
     });
   });
   shapeBtns[1].tabIndex = -1;
+  window.addEventListener('langchange', () => { lastKey = ''; update(); });
   update();
 })();
 </script>
