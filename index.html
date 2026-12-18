@@ -353,6 +353,14 @@ section{position:relative}
 
 /* pallet planner */
 .pal-form{display:grid;gap:16px}
+.pal-shape{display:inline-flex;justify-self:start;padding:4px;gap:4px;border-radius:999px;background:#EEF2F8}
+.pal-shape button{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 18px;border:0;border-radius:999px;background:transparent;color:var(--ink-2);font:600 15.5px/1 "Anuphan",sans-serif;cursor:pointer}
+.pal-shape button svg{width:20px;height:20px}
+.pal-shape button[aria-checked="true"]{background:#fff;color:var(--ink);box-shadow:0 2px 8px -2px rgba(14,26,43,.18)}
+.pal-shape button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.pal-dims.two{grid-template-columns:minmax(0,1.4fr) auto minmax(0,1fr)}
+.pal-tip-note{font-size:14px;color:var(--ink-2)}
+[data-for][hidden]{display:none!important}
 .pal-dims{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);align-items:end;gap:6px}
 .pal-field{display:flex;flex-direction:column;gap:6px;min-width:0}
 .pal-field>span{font-size:14px;font-weight:600;color:var(--ink-2)}
@@ -809,36 +817,53 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 <section class="sec" id="pallet" data-name="คำนวณพาเลท" style="padding-top:0">
   <div class="wrap">
     <div class="sec-head">
-      <h2><span class="serif">Pallet planner</span>กล่องของคุณวางได้กี่กล่อง</h2>
-      <p>กรอกขนาดกล่องสินค้า ระบบจะจัดเรียงกล่องบนพาเลทของตู้ฉาย กว้าง 55 × ยาว 120 ซม. วางสูงได้ไม่เกิน 120 ซม. แล้วบอกจำนวนกล่องต่อพาเลท ต่อตู้ และเมื่อเต็มทั้ง 9 ตู้</p>
+      <h2><span class="serif">Pallet planner</span>สินค้าของคุณวางได้กี่กล่อง กี่ถัง</h2>
+      <p>กรอกขนาดกล่องหรือถังกลมของสินค้า ระบบจะจัดเรียงบนพาเลทของตู้ฉาย กว้าง 55 × ยาว 120 ซม. วางสูงได้ไม่เกิน 120 ซม. แล้วบอกจำนวนต่อพาเลท ต่อตู้ และเมื่อเต็มทั้ง 9 ตู้</p>
     </div>
     <div class="finder pal">
       <form class="pal-form" id="palForm" novalidate>
-        <div class="pal-dims">
+        <div class="pal-shape" role="radiogroup" aria-label="รูปทรงบรรจุภัณฑ์">
+          <button type="button" role="radio" aria-checked="true" data-shape="box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5v9L12 21l9-4.5v-9L12 3z M3 7.5 12 12l9-4.5 M12 12v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>กล่อง</button>
+          <button type="button" role="radio" aria-checked="false" data-shape="drum"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7" ry="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13 M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>ถังกลม</button>
+        </div>
+        <div class="pal-dims" data-for="box">
           <label class="pal-field"><span>กว้าง</span><span class="pal-in"><input id="palW" type="number" inputmode="decimal" min="5" max="120" step="0.1" value="30" aria-describedby="palErr"><i>ซม.</i></span></label>
           <span class="pal-x" aria-hidden="true">×</span>
           <label class="pal-field"><span>ยาว</span><span class="pal-in"><input id="palL" type="number" inputmode="decimal" min="5" max="120" step="0.1" value="40" aria-describedby="palErr"><i>ซม.</i></span></label>
           <span class="pal-x" aria-hidden="true">×</span>
           <label class="pal-field"><span>สูง</span><span class="pal-in"><input id="palH" type="number" inputmode="decimal" min="5" max="120" step="0.1" value="30" aria-describedby="palErr"><i>ซม.</i></span></label>
         </div>
-        <label class="pal-tip"><input type="checkbox" id="palTip"><span>วางตะแคงกล่องได้<small>เลือกเมื่อสินค้าไม่มีข้อกำหนดให้วางด้านบนขึ้นเสมอ ระบบจะลองทุกด้านแล้วเลือกแบบที่ได้มากที่สุด</small></span></label>
+        <div class="pal-dims two" data-for="drum" hidden>
+          <label class="pal-field"><span>เส้นผ่านศูนย์กลาง</span><span class="pal-in"><input id="palD" type="number" inputmode="decimal" min="10" max="120" step="0.1" value="30" aria-describedby="palErr"><i>ซม.</i></span></label>
+          <span class="pal-x" aria-hidden="true">×</span>
+          <label class="pal-field"><span>สูง</span><span class="pal-in"><input id="palDH" type="number" inputmode="decimal" min="5" max="120" step="0.1" value="40" aria-describedby="palErr"><i>ซม.</i></span></label>
+        </div>
+        <label class="pal-tip" data-for="box"><input type="checkbox" id="palTip"><span>วางตะแคงกล่องได้<small>เลือกเมื่อสินค้าไม่มีข้อกำหนดให้วางด้านบนขึ้นเสมอ ระบบจะลองทุกด้านแล้วเลือกแบบที่ได้มากที่สุด</small></span></label>
+        <p class="pal-tip-note" data-for="drum" hidden>ถังวางตั้งเสมอ ระบบจะลองเรียงแบบตารางและแบบสลับฟันปลา แล้วเลือกแบบที่ได้มากที่สุด</p>
         <p class="pal-presets-l">ลองขนาดตัวอย่าง</p>
-        <div class="chips pal-presets" id="palPresets" role="group" aria-label="ขนาดกล่องตัวอย่าง">
+        <div class="chips pal-presets" id="palPresets" data-for="box" role="group" aria-label="ขนาดกล่องตัวอย่าง">
           <button type="button" class="chip" data-d="30,40,30">30 × 40 × 30</button>
           <button type="button" class="chip" data-d="25,35,20">25 × 35 × 20</button>
           <button type="button" class="chip" data-d="40,60,40">40 × 60 × 40</button>
           <button type="button" class="chip" data-d="20,30,25">20 × 30 × 25</button>
           <button type="button" class="chip" data-d="50,50,50">50 × 50 × 50</button>
         </div>
+        <div class="chips pal-presets" id="palDrumPresets" data-for="drum" role="group" aria-label="ขนาดถังตัวอย่าง" hidden>
+          <button type="button" class="chip" data-d="30,40">Ø30 × 40</button>
+          <button type="button" class="chip" data-d="25,35">Ø25 × 35</button>
+          <button type="button" class="chip" data-d="32,45">Ø32 × 45</button>
+          <button type="button" class="chip" data-d="40,60">Ø40 × 60</button>
+          <button type="button" class="chip" data-d="18,30">Ø18 × 30</button>
+        </div>
       </form>
       <p class="pal-err" id="palErr" role="alert" hidden></p>
       <div id="palOut" aria-live="polite">
         <div class="pal-stats">
-          <div class="pal-stat"><span>ต่อชั้น</span><b id="sLayer">–</b><small>กล่อง</small></div>
+          <div class="pal-stat"><span>ต่อชั้น</span><b id="sLayer">–</b><small class="unit">กล่อง</small></div>
           <div class="pal-stat"><span>จำนวนชั้น</span><b id="sLayers">–</b><small id="sStack">ชั้น</small></div>
-          <div class="pal-stat hl"><span>1 พาเลท</span><b id="sPallet">–</b><small>กล่อง</small></div>
-          <div class="pal-stat"><span>1 ตู้ (2 พาเลท)</span><b id="sCarrier">–</b><small>กล่อง</small></div>
-          <div class="pal-stat big"><span>เต็ม 9 ตู้</span><b id="sAll">–</b><small>กล่อง (18 พาเลท)</small></div>
+          <div class="pal-stat hl"><span>1 พาเลท</span><b id="sPallet">–</b><small class="unit">กล่อง</small></div>
+          <div class="pal-stat"><span>1 ตู้ (2 พาเลท)</span><b id="sCarrier">–</b><small class="unit">กล่อง</small></div>
+          <div class="pal-stat big"><span>เต็ม 9 ตู้</span><b id="sAll">–</b><small><span class="unit">กล่อง</span> (18 พาเลท)</small></div>
         </div>
         <div class="pal-views">
           <figure><svg id="pal3d" viewBox="0 0 100 60" role="img" aria-labelledby="pal3dCap"></svg><figcaption id="pal3dCap">ภาพการจัดเรียงบนพาเลท</figcaption></figure>
@@ -846,7 +871,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
         </div>
         <p class="result-note pal-note" id="palNote"></p>
       </div>
-      <p class="finder-foot">ผลคำนวณเป็นค่าประมาณเพื่อวางแผน ทุกชั้นจัดเรียงแบบเดียวกันและไม่วางกล่องเกินขอบพาเลท จำนวนที่จัดได้จริงขึ้นกับน้ำหนักและความแข็งแรงของกล่อง ความหนาแน่นของสินค้า และการจัดวางของเจ้าหน้าที่เพื่อให้ปริมาณรังสีสม่ำเสมอ</p>
+      <p class="finder-foot">ผลคำนวณเป็นค่าประมาณเพื่อวางแผน ทุกชั้นจัดเรียงแบบเดียวกันและไม่วางเกินขอบพาเลท การซ้อนถังหลายชั้นทำได้เมื่อฝาถังรับน้ำหนักถังด้านบนได้ จำนวนที่จัดได้จริงขึ้นกับน้ำหนักและความแข็งแรงของบรรจุภัณฑ์ ความหนาแน่นของสินค้า และการจัดวางของเจ้าหน้าที่เพื่อให้ปริมาณรังสีสม่ำเสมอ</p>
     </div>
   </div>
 </section>
@@ -1613,21 +1638,25 @@ keepTogether(document.body);
   document.addEventListener('visibilitychange', () => tell(!document.hidden));
 })();
 </script>
-<script src="pallet-calc.js?v=1"></script>
+<script src="pallet-calc.js?v=2"></script>
 <script>
 /* ---------- pallet planner: boxes per pallet / carrier ---------- */
 (function(){
   const form = document.getElementById('palForm');
   if (!form || !window.PalletCalc) return;
   const $ = id => document.getElementById(id);
-  const inputs = [$('palW'), $('palL'), $('palH')], tip = $('palTip');
+  const boxIn = [$('palW'), $('palL'), $('palH')], drumIn = [$('palD'), $('palDH')], tip = $('palTip');
+  let shape = 'box';
+  const active = () => shape === 'drum' ? drumIn : boxIn;
   const err = $('palErr'), out = $('palOut'), svg3 = $('pal3d'), svgT = $('palTop');
   const NS = 'http://www.w3.org/2000/svg';
   const PER_CARRIER = 2, CARRIERS = 9, PB = 140;          // 2 พาเลทต่อตู้ (ชั้นบน-ล่าง), เครื่องมี 9 ตู้, พาเลทหนา ~14 ซม.
   // กล่องสีขาวนวล ตัดกับพาเลทไม้สนสีเหลืองอ่อน (แบบพาเลทจริงของฝ่าย)
   const C = { top: '#FBFAF6', topR: '#E9E5DC', fx: '#D3CEC2', fy: '#EAE6DD', fyR: '#DFDACF', edge: 'rgba(96,88,74,.6)',
               pine: '#E8C98F', pineTop: '#F1DBA9', pineSide: '#D2AE6E', pineEnd: '#C49A57', gap: '#5E4728', woodEdge: 'rgba(110,78,30,.55)',
-              env: '#6E8BFF', ink: '#46566E' };
+              env: '#6E8BFF', ink: '#46566E',
+              drumTop: '#3D72D2', drumLid: '#5B8CE2', drumRim: '#1C4495', drumEdge: 'rgba(15,35,80,.55)', rib: 'rgba(10,30,80,.28)' };
+  const unit = () => shape === 'drum' ? 'ถัง' : 'กล่อง';
   const fmt = n => Math.round(n).toLocaleString('en-US');
   const cm = mm => (Math.round(mm) / 10).toLocaleString('en-US', { maximumFractionDigits: 1 });
   function node(tag, attrs, parent, text){
@@ -1642,9 +1671,10 @@ keepTogether(document.body);
   // ---- read inputs (ซม. -> มม.)
   function read(){
     let ok = true;
-    const v = inputs.map(i => {
+    const v = active().map((i, k) => {
       const n = parseFloat(String(i.value).replace(',', '.'));
-      const good = isFinite(n) && n >= 5 && n <= 120;
+      const max = 120, min = shape === 'drum' && k === 0 ? 10 : 5;
+      const good = isFinite(n) && n >= min && n <= max;
       i.setAttribute('aria-invalid', good ? 'false' : 'true');
       if (!good) ok = false;
       return n * 10;
@@ -1684,6 +1714,33 @@ keepTogether(document.body);
     }
     return res.length === n ? res : rects;
   }
+  // ---- cylinders (drums): silhouette = convex hull of top and bottom ellipses
+  function hull(P){
+    P = P.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    const cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+    const lo = [], up = [];
+    for (const p of P) { while (lo.length >= 2 && cr(lo[lo.length - 2], lo[lo.length - 1], p) <= 0) lo.pop(); lo.push(p); }
+    for (let i = P.length - 1; i >= 0; i--) { const p = P[i]; while (up.length >= 2 && cr(up[up.length - 2], up[up.length - 1], p) <= 0) up.pop(); up.push(p); }
+    return lo.slice(0, -1).concat(up.slice(0, -1));
+  }
+  const FRONT = Math.atan2(Math.sin(B), Math.sin(A));          // direction of the side facing the viewer
+  function ring(cx, cy, r, z, n, from, to){
+    const a = [];
+    for (let i = 0; i <= n; i++) { const t = from + (to - from) * i / n; a.push(pr(cx + r * Math.cos(t), cy + r * Math.sin(t), z)); }
+    return a;
+  }
+  function cylinder(g, c, z1, z2, n){
+    const bot = ring(c.x, c.y, c.r, z1, n, 0, 2 * Math.PI), top = ring(c.x, c.y, c.r, z2, n, 0, 2 * Math.PI);
+    let h = '<polygon points="' + pts(hull(bot.concat(top))) + '" fill="url(#palDrumSide)" stroke="' + C.drumEdge + '" stroke-width="2.2" stroke-linejoin="round"/>';
+    h += '<polyline points="' + pts(ring(c.x, c.y, c.r, z1 + 3, n / 2, FRONT - Math.PI / 2, FRONT + Math.PI / 2)) + '" fill="none" stroke="' + C.drumRim + '" stroke-width="5" stroke-linecap="round"/>';
+    [1 / 3, 2 / 3].forEach(f => { h += '<polyline points="' + pts(ring(c.x, c.y, c.r, z1 + (z2 - z1) * f, n / 2, FRONT - Math.PI / 2, FRONT + Math.PI / 2)) + '" fill="none" stroke="' + C.rib + '" stroke-width="3"/>'; });
+    h += '<polygon points="' + pts(top) + '" fill="' + C.drumTop + '" stroke="' + C.drumRim + '" stroke-width="2.4"/>';
+    h += '<polygon points="' + pts(ring(c.x, c.y, c.r * 0.8, z2, n, 0, 2 * Math.PI)) + '" fill="' + C.drumLid + '"/>';
+    const b = pr(c.x - c.r * 0.42, c.y - c.r * 0.1, z2);
+    h += '<ellipse cx="' + b[0].toFixed(1) + '" cy="' + b[1].toFixed(1) + '" rx="' + (c.r * 0.16).toFixed(1) + '" ry="' + (c.r * 0.1).toFixed(1) + '" fill="#E9EEF8" stroke="' + C.drumRim + '" stroke-width="1.5"/>';
+    g.insertAdjacentHTML('beforeend', h);
+  }
+
   function draw3D(r){
     const P = r.pallet, L = P.L, W = P.W, H = P.H;
     svg3.innerHTML = '';
@@ -1692,6 +1749,7 @@ keepTogether(document.body);
     const minX = Math.min(...corners.map(c => c[0])) - 170, maxX = Math.max(...corners.map(c => c[0])) + 70;
     const minY = Math.min(...corners.map(c => c[1])) - 40, maxY = Math.max(...corners.map(c => c[1])) + 170;
     svg3.setAttribute('viewBox', [minX, minY, maxX - minX, maxY - minY].map(v => v.toFixed(0)).join(' '));
+    svg3.insertAdjacentHTML('beforeend', '<defs><linearGradient id="palDrumSide" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1D4A9E"/><stop offset=".32" stop-color="#4F86E0"/><stop offset=".58" stop-color="#346ACA"/><stop offset="1" stop-color="#163C86"/></linearGradient></defs>');
     const env = (a, b, dash) => node('line', { x1: pr(...a)[0], y1: pr(...a)[1], x2: pr(...b)[0], y2: pr(...b)[1], stroke: C.env, 'stroke-width': 3, 'stroke-dasharray': dash ? '14 12' : '', opacity: .55 }, svg3);
     // back edges of the 120 cm envelope first
     env([0, 0, 0], [0, 0, H], 1); env([0, 0, H], [L, 0, H], 1); env([0, 0, H], [0, W, H], 1);
@@ -1706,10 +1764,19 @@ keepTogether(document.body);
     lanes.forEach(y => wood(0, y, -42, L, y + 90, -22, true));
     const nb = 9, bw = 100, step = (L - bw) / (nb - 1);
     for (let i = 0; i < nb; i++) wood(i * step, 0, -22, i * step + bw, W, 0, false);
+    // drums, layer by layer: back to front by screen depth
+    if (r.shape === 'drum') {
+      const ordC = r.circles.slice().sort((a, b) => pr(a.x, a.y, 0)[1] - pr(b.x, b.y, 0)[1]);
+      const n = r.total > 600 ? 20 : 36;
+      for (let k = 0; k < r.layers; k++) {
+        const g = node('g', { class: 'lyr', style: 'animation-delay:' + Math.min(k * 70, 900) + 'ms' }, svg3);
+        ordC.forEach(c => cylinder(g, c, k * r.h, (k + 1) * r.h, n));
+      }
+    }
     // boxes, layer by layer
     const many = r.total > 900;
     const ord = order(r.rects);
-    for (let k = 0; k < r.layers; k++) {
+    for (let k = 0; r.shape !== 'drum' && k < r.layers; k++) {
       const z1 = k * r.h, z2 = z1 + r.h, top = k === r.layers - 1;
       const g = node('g', { class: 'lyr', style: 'animation-delay:' + Math.min(k * 70, 900) + 'ms' }, svg3);
       if (many && !top) {
@@ -1742,6 +1809,11 @@ keepTogether(document.body);
       node('line', { x1: i * step + 68, y1: 8, x2: i * step + 64, y2: P.W - 8, stroke: 'rgba(160,115,50,.25)', 'stroke-width': 2 }, svgT);
     }
     r.rects.forEach(b => node('rect', { x: b.x + 2, y: b.y + 2, width: b.dx - 4, height: b.dy - 4, rx: 4, fill: b.rot ? C.topR : C.top, stroke: '#7D7465', 'stroke-width': 4 }, svgT));
+    (r.circles || []).forEach(c => {
+      node('circle', { cx: c.x, cy: c.y, r: c.r - 2, fill: C.drumTop, stroke: C.drumRim, 'stroke-width': 4 }, svgT);
+      node('circle', { cx: c.x, cy: c.y, r: c.r * 0.78, fill: C.drumLid }, svgT);
+      node('circle', { cx: c.x - c.r * 0.42, cy: c.y - c.r * 0.1, r: c.r * 0.13, fill: '#E9EEF8', stroke: C.drumRim, 'stroke-width': 2 }, svgT);
+    });
     node('text', { x: P.L / 2, y: P.W + 70, 'font-size': 56, 'text-anchor': 'middle', fill: C.ink, 'font-weight': 600 }, svgT, 'ยาว 120 ซม.');
     node('text', { x: -40, y: P.W / 2, 'font-size': 56, 'text-anchor': 'middle', fill: C.ink, 'font-weight': 600, transform: 'rotate(-90 -40 ' + P.W / 2 + ')' }, svgT, 'กว้าง 55 ซม.');
   }
@@ -1749,24 +1821,18 @@ keepTogether(document.body);
   let lastKey = '';
   function update(){
     const d = read();
-    if (!d) { show('กรอกขนาดกล่องเป็นตัวเลข 5–120 ซม. ทั้ง 3 ช่อง'); return; }
-    const key = d.join('x') + tip.checked;
+    if (!d) { show(shape === 'drum' ? 'กรอกเส้นผ่านศูนย์กลาง 10–120 ซม. และความสูง 5–120 ซม.' : 'กรอกขนาดกล่องเป็นตัวเลข 5–120 ซม. ทั้ง 3 ช่อง'); return; }
+    const key = shape + d.join('x') + tip.checked;
     if (key === lastKey) return;
     lastKey = key;
+    if (shape === 'drum') return showDrum(d);
     const r = PalletCalc.plan(d, { tip: tip.checked });
     if (!r) {
       const alt = tip.checked ? null : PalletCalc.plan(d, { tip: true });
       show('กล่องขนาดนี้วางบนพาเลทไม่ได้ ฐานกล่องต้องไม่เกิน 55 × 120 ซม. และสูงไม่เกิน 120 ซม.' + (alt ? ' ลองเลือก “วางตะแคงกล่องได้”' : ' กรุณาติดต่อเจ้าหน้าที่เพื่อจัดการเป็นกรณีพิเศษ'));
       return;
     }
-    err.hidden = true; out.style.opacity = '';
-    $('sLayer').textContent = fmt(r.perLayer);
-    $('sLayers').textContent = fmt(r.layers);
-    $('sStack').textContent = 'สูงรวม ' + cm(r.stackH) + ' ซม.';
-    $('sPallet').textContent = fmt(r.total);
-    $('sCarrier').textContent = fmt(r.total * PER_CARRIER);
-    $('sAll').textContent = fmt(r.total * PER_CARRIER * CARRIERS);
-    draw3D(r); drawTop(r);
+    stats(r);
     const rotN = r.rects.filter(b => b.rot).length, mixed = rotN > 0 && rotN < r.rects.length;
     let note = 'วางได้ชั้นละ ' + fmt(r.perLayer) + ' กล่อง ซ้อน ' + fmt(r.layers) + ' ชั้น สูงรวม ' + cm(r.stackH) + ' ซม. ใช้พื้นที่บนพาเลท ' + cm(r.usedL) + ' × ' + cm(r.usedW) + ' ซม. คิดเป็นปริมาตร ' + Math.round(r.util * 100) + '% ของพื้นที่วางสินค้า';
     if (mixed) note += ' แต่ละชั้นวางกล่องทั้งแนวยาวและแนวขวาง (สีเข้มคือกล่องที่หมุน 90°)';
@@ -1776,25 +1842,63 @@ keepTogether(document.body);
       if (alt && alt.total > r.total) note += ' · ถ้าวางตะแคงกล่องได้ จะวางได้ ' + fmt(alt.total) + ' กล่องต่อพาเลท';
     }
     $('palNote').textContent = note;
+    markPreset();
+  }
+  function stats(r){
+    err.hidden = true; out.style.opacity = '';
+    $('sLayer').textContent = fmt(r.perLayer);
+    $('sLayers').textContent = fmt(r.layers);
+    $('sStack').textContent = 'สูงรวม ' + cm(r.stackH) + ' ซม.';
+    $('sPallet').textContent = fmt(r.total);
+    $('sCarrier').textContent = fmt(r.total * PER_CARRIER);
+    $('sAll').textContent = fmt(r.total * PER_CARRIER * CARRIERS);
+    document.querySelectorAll('#palOut .unit').forEach(u => { u.textContent = unit(); });
+    draw3D(r); drawTop(r);
     $('pal3dCap').textContent = 'ภาพการจัดเรียง ' + fmt(r.layers) + ' ชั้นบนพาเลท (เส้นประคือความสูงสูงสุด 120 ซม.)';
-    $('palTopCap').textContent = 'มุมมองจากด้านบน 1 ชั้น (' + fmt(r.perLayer) + ' กล่อง)';
+    $('palTopCap').textContent = 'มุมมองจากด้านบน 1 ชั้น (' + fmt(r.perLayer) + ' ' + unit() + ')';
+  }
+  function showDrum(d){
+    const r = PalletCalc.planDrum(d);
+    if (!r) { show(d[0] > 550 ? 'ถังกว้างเกินพาเลท พาเลทกว้าง 55 ซม. วางถังเส้นผ่านศูนย์กลางเกิน 55 ซม. ไม่ได้ (เช่น ถัง 200 ลิตร) กรุณาติดต่อเจ้าหน้าที่เพื่อจัดการเป็นกรณีพิเศษ' : 'ถังสูงเกิน 120 ซม. วางบนพาเลทไม่ได้ กรุณาติดต่อเจ้าหน้าที่เพื่อจัดการเป็นกรณีพิเศษ'); return; }
+    stats(r);
+    $('palNote').textContent = 'วางได้ชั้นละ ' + fmt(r.perLayer) + ' ถัง' + (r.pattern === 'hex' ? ' แบบสลับฟันปลา' : ' แบบตาราง') + ' ซ้อน ' + fmt(r.layers) + ' ชั้น สูงรวม ' + cm(r.stackH) + ' ซม. ใช้พื้นที่บนพาเลท ' + cm(r.usedL) + ' × ' + cm(r.usedW) + ' ซม. คิดเป็นปริมาตร ' + Math.round(r.util * 100) + '% ของพื้นที่วางสินค้า' + (r.layers > 1 ? ' (การซ้อนถังทำได้เมื่อฝาถังรับน้ำหนักถังด้านบนได้)' : '');
     markPreset();
   }
   function show(msg){
     err.textContent = msg; err.hidden = false; out.style.opacity = '.35'; lastKey = '';
   }
   function markPreset(){
-    const cur = inputs.map(i => parseFloat(i.value)).join(',');
-    document.querySelectorAll('#palPresets .chip').forEach(c => c.setAttribute('aria-pressed', c.dataset.d.split(',').map(Number).join(',') === cur ? 'true' : 'false'));
+    [['#palPresets', boxIn], ['#palDrumPresets', drumIn]].forEach(([sel, ins]) => {
+      const cur = ins.map(i => parseFloat(i.value)).join(',');
+      document.querySelectorAll(sel + ' .chip').forEach(c => c.setAttribute('aria-pressed', c.dataset.d.split(',').map(Number).join(',') === cur ? 'true' : 'false'));
+    });
   }
   let t = null;
-  inputs.forEach(i => i.addEventListener('input', () => { clearTimeout(t); t = setTimeout(update, 160); }));
+  boxIn.concat(drumIn).forEach(i => i.addEventListener('input', () => { clearTimeout(t); t = setTimeout(update, 160); }));
   tip.addEventListener('change', update);
   form.addEventListener('submit', e => { e.preventDefault(); update(); });
-  document.querySelectorAll('#palPresets .chip').forEach(c => c.addEventListener('click', () => {
-    c.dataset.d.split(',').forEach((v, k) => { inputs[k].value = v; });
+  [['#palPresets', boxIn], ['#palDrumPresets', drumIn]].forEach(([sel, ins]) => document.querySelectorAll(sel + ' .chip').forEach(c => c.addEventListener('click', () => {
+    c.dataset.d.split(',').forEach((v, k) => { ins[k].value = v; });
     update();
-  }));
+  })));
+  // กล่อง / ถังกลม
+  const shapeBtns = form.querySelectorAll('.pal-shape button');
+  function setShape(sh){
+    shape = sh;
+    shapeBtns.forEach(b => { const on = b.dataset.shape === sh; b.setAttribute('aria-checked', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; });
+    form.querySelectorAll('[data-for]').forEach(el => { el.hidden = el.dataset.for !== sh; });
+    update();
+  }
+  shapeBtns.forEach(b => {
+    b.addEventListener('click', () => setShape(b.dataset.shape));
+    b.addEventListener('keydown', e => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      e.preventDefault();
+      const next = b.dataset.shape === 'box' ? 'drum' : 'box';
+      setShape(next); form.querySelector('.pal-shape [data-shape="' + next + '"]').focus();
+    });
+  });
+  shapeBtns[1].tabIndex = -1;
   update();
 })();
 </script>

@@ -81,7 +81,52 @@
     return best;
   }
 
-  const api = { plan: plan, pack2D: pack2D, PALLET: PALLET };
+  // ---------- ถังกลม (วางตั้งเสมอ) ----------
+  // ลองเรียงแบบตาราง และแบบสลับฟันปลา (hexagonal) ทั้งแถวตามแนวยาวและแนวขวาง เลือกแบบที่ได้มากที่สุด
+  function packCircles(L, W, d) {
+    let best = { count: 0, pts: [], pattern: 'grid' };
+    const keep = (pts, pattern) => { if (pts.length > best.count) best = { count: pts.length, pts: pts, pattern: pattern }; };
+    const eps = 1e-9, sq = [];
+    for (let i = 0; i < Math.floor(L / d + eps); i++) for (let j = 0; j < Math.floor(W / d + eps); j++) sq.push([d / 2 + i * d, d / 2 + j * d]);
+    keep(sq, 'grid');
+    const dy = d * Math.sqrt(3) / 2;
+    [[L, W, false], [W, L, true]].forEach(([A, B, swap]) => {
+      if (B < d) return;
+      const rows = 1 + Math.floor((B - d) / dy + eps);
+      [0, 1].forEach(start => {
+        const pts = [];
+        for (let r = 0; r < rows; r++) {
+          const off = (r + start) % 2 ? d / 2 : 0, n = Math.floor((A - off) / d + eps);
+          for (let k = 0; k < n; k++) { const a = off + d / 2 + k * d, b = d / 2 + r * dy; pts.push(swap ? [b, a] : [a, b]); }
+        }
+        keep(pts, 'hex');
+      });
+    });
+    return best;
+  }
+
+  // drum = [เส้นผ่านศูนย์กลาง, สูง] หน่วย มม.
+  function planDrum(drum, opts) {
+    const o = opts || {}, P = o.pallet || PALLET;
+    const d = Math.round(drum[0]), h = Math.round(drum[1]);
+    if (h > P.H || d > Math.min(P.L, P.W)) return null;
+    const layer = packCircles(P.L, P.W, d);
+    if (!layer.count) return null;
+    const xs = layer.pts.map(p => p[0]), ys = layer.pts.map(p => p[1]);
+    const minX = Math.min.apply(null, xs) - d / 2, maxX = Math.max.apply(null, xs) + d / 2;
+    const minY = Math.min.apply(null, ys) - d / 2, maxY = Math.max.apply(null, ys) + d / 2;
+    const ox = (P.L - (maxX - minX)) / 2 - minX, oy = (P.W - (maxY - minY)) / 2 - minY;
+    const layers = Math.floor(P.H / h), total = layer.count * layers;
+    return {
+      shape: 'drum', d: d, h: h, upright: true, pattern: layer.pattern,
+      circles: layer.pts.map(p => ({ x: p[0] + ox, y: p[1] + oy, r: d / 2 })), rects: [],
+      perLayer: layer.count, layers: layers, total: total,
+      usedL: maxX - minX, usedW: maxY - minY, stackH: layers * h,
+      util: total * Math.PI * d * d / 4 * h / (P.L * P.W * P.H), pallet: P
+    };
+  }
+
+  const api = { plan: plan, planDrum: planDrum, pack2D: pack2D, packCircles: packCircles, PALLET: PALLET };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.PalletCalc = api;
 })(this);
