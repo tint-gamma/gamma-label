@@ -295,6 +295,8 @@ section{position:relative}
 }
 .dark .sec-head h2 .serif{color:#8FA6DE}
 .dark .sec-head p{color:#B9CBEA}
+/* wide screens: let section subtitles run to one line (headings keep their width) */
+@media (min-width:1000px){.sec-head{max-width:940px}.sec-head h2{max-width:640px}.sec-head p{max-width:none;text-wrap:pretty}}
 .how{display:grid;gap:14px;counter-reset:how;list-style:none;margin:0;padding:0}
 .how li{
   position:relative;padding:22px 20px 22px 74px;border-radius:var(--radius);
