@@ -429,6 +429,20 @@ section{position:relative}
 .steps p{color:var(--ink-2);font-size:15.5px;margin-top:4px}
 .steps p a{color:var(--blue);font-weight:600;text-underline-offset:3px}
 
+/* preparation requirements */
+.prep{margin-top:20px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:22px 18px 20px;box-shadow:0 20px 50px -30px rgba(14,26,43,.25)}
+.prep-h{font-size:21px}
+.prep-sub{color:var(--ink-2);font-size:15.5px;margin-top:4px}
+.prep-list{list-style:none;margin:14px 0 0;padding:0;display:grid;border-top:1px solid var(--line)}
+.prep-list li{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.prep-list .safe-ico{width:44px;height:44px;border-radius:12px}
+.prep-list h4{margin:0;font-size:17px;line-height:1.35;font-weight:600;text-wrap:balance}
+.prep-list p{color:var(--ink-2);font-size:15px;margin-top:3px}
+.prep-warn{margin-top:18px;display:flex;gap:10px;align-items:flex-start;background:#FFF6DC;border:1px solid #F2DC92;border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.65;color:#4D3A00}
+.prep-warn svg{width:20px;height:20px;flex-shrink:0;margin-top:3px;color:#A86F00}
+.prep-warn b{font-weight:600}
+@media (min-width:720px){.prep{padding:28px 30px 26px}.prep-list{grid-template-columns:1fr 1fr;column-gap:36px}}
+
 /* safety */
 .safe{display:grid;gap:0;border-top:1px solid var(--line)}
 .safe-item{display:grid;grid-template-columns:48px 1fr;gap:16px;padding:22px 0;border-bottom:1px solid var(--line)}
@@ -492,6 +506,7 @@ section{position:relative}
 .faq details[open] summary i::after{transform:translate(-50%,-50%) rotate(0)}
 .faq details[open] summary i{border-color:transparent;background:linear-gradient(#fff,#fff) padding-box,var(--iri) border-box;border:1.5px solid transparent}
 .faq .ans{padding:0 0 18px;color:var(--ink-2);font-size:15.5px}
+.faq .ans a,.prep a{color:var(--blue);font-weight:600;text-underline-offset:3px}
 
 /* contact */
 .contact{
@@ -899,13 +914,24 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
       <p data-en="From first contact to collecting your products">ตั้งแต่ติดต่อครั้งแรกจนรับสินค้าคืน</p>
     </div>
     <ol class="steps">
-      <li><h3 data-en="Contact us and submit a request">ติดต่อและยื่นคำขอ</h3><p data-en="Tell us the product type, quantity, box size, weight and required dose, and fill in the service request form (you can &lt;a href=&quot;#pallet&quot;&gt;work out boxes per pallet&lt;/a&gt; first).">แจ้งชนิดสินค้า จำนวน ขนาดกล่อง น้ำหนัก และปริมาณรังสีที่ต้องการ พร้อมกรอกแบบคำขอใช้บริการ (ลอง<a href="#pallet">คำนวณจำนวนกล่องต่อพาเลท</a>ก่อนได้)</p></li>
+      <li><h3 data-en="Contact us and submit a request">ติดต่อและยื่นคำขอ</h3><p data-en="Tell us the product type, quantity, box size, weight and required dose, and fill in one service request form per box size (you can &lt;a href=&quot;#pallet&quot;&gt;work out boxes per pallet&lt;/a&gt; first).">แจ้งชนิดสินค้า จำนวน ขนาดกล่อง น้ำหนัก และปริมาณรังสีที่ต้องการ พร้อมกรอกใบคำขอรับบริการ 1 ใบต่อกล่อง 1 ขนาด (ลอง<a href="#pallet">คำนวณจำนวนกล่องต่อพาเลท</a>ก่อนได้)</p></li>
       <li><h3 data-en="Document check and scheduling">ตรวจเอกสารและนัดวันฉาย</h3><p data-en="Our staff review the details, calculate the irradiation time and book a delivery date.">เจ้าหน้าที่ตรวจข้อมูล คำนวณเวลาฉาย และนัดวันนำสินค้าเข้า</p></li>
-      <li><h3 data-en="Receiving">รับสินค้าเข้า</h3><p data-en="Products are counted pallet by pallet and each lot is checked against the documents.">ตรวจนับสินค้าทีละพาเลท และตรวจ Lot ให้ตรงกับเอกสาร</p></li>
+      <li><h3 data-en="Receiving">รับสินค้าเข้า</h3><p data-en="Products are counted pallet by pallet, each lot is checked against the documents and the boxes are checked against the &lt;a href=&quot;#prepare&quot;&gt;packing requirements&lt;/a&gt;.">ตรวจนับสินค้าทีละพาเลท ตรวจ Lot ให้ตรงกับเอกสาร และตรวจสภาพกล่องตาม<a href="#prepare">ข้อกำหนดการเตรียมสินค้า</a></p></li>
       <li><h3 data-en="Irradiation">ฉายรังสี</h3><p data-en="Products are loaded into the carriers with dosimeters placed alongside to measure the dose actually received.">จัดสินค้าเข้าตู้ฉาย และวางดอซิมิเตอร์ไว้กับสินค้าเพื่อวัดปริมาณรังสีที่ได้รับจริง</p></li>
       <li><h3 data-en="Measurement and reporting">ตรวจวัดและออกรายงาน</h3><p data-en="The dosimeters are read and a dose report is issued, plus an irradiation certificate on request.">อ่านค่าดอซิมิเตอร์ ออกรายงานปริมาณรังสี และใบรับรองการฉายรังสีเมื่อลูกค้าร้องขอ</p></li>
       <li><h3 data-en="Collection">รับสินค้าคืน</h3><p data-en="Pay the service fee, then collect your products and documents.">ชำระค่าบริการ แล้วรับสินค้าและเอกสารกลับ</p></li>
     </ol>
+    <div class="prep" id="prepare">
+      <h3 class="prep-h" data-en="Packing requirements">ข้อกำหนดการเตรียมสินค้า</h3>
+      <p class="prep-sub" data-en="Please prepare your products as follows before bringing them in for irradiation.">กรุณาเตรียมสินค้าให้เป็นไปตามข้อกำหนดก่อนนำเข้ามาฉายรังสี</p>
+      <ul class="prep-list">
+      <li><span class="safe-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="m10 13 2-1.5V18"/></svg></span><div><h4 data-en="One box size per request">1 ใบคำขอ ใช้กับกล่องได้ขนาดเดียว</h4><p data-en="Each service request form covers a single box size. If you have boxes of several sizes, submit a separate request for each size.">ใบคำขอรับบริการ 1 ใบ ใช้ได้กับกล่องขนาดเดียวเท่านั้น หากมีกล่องหลายขนาด ให้แยกใบคำขอตามขนาดกล่อง</p></div></li>
+      <li><span class="safe-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 4.5-9 4.5-9-4.5z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/></svg></span><div><h4 data-en="Strong 5-ply corrugated boxes">กล่องลูกฟูก 5 ชั้น ที่แข็งแรง</h4><p data-en="Pack products in strong 5-ply (double-wall) corrugated cartons that can take the weight of stacking on a pallet.">บรรจุสินค้าในกล่องกระดาษลูกฟูก 5 ชั้นที่แข็งแรง รับน้ำหนักการซ้อนบนพาเลทได้</p></div></li>
+      <li><span class="safe-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="m3 7.5 9 4.5 9-4.5"/><path d="M12 12v9"/></svg></span><div><h4 data-en="Boxes in good condition">กล่องอยู่ในสภาพดี ไม่ชำรุดเสียหาย</h4><p data-en="Boxes must not be crushed, torn or otherwise damaged.">กล่องที่นำมาต้องไม่บุบ ไม่ฉีกขาด และไม่ชำรุดเสียหาย</p></div></li>
+      <li><span class="safe-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M3 12h18"/><path d="M10 8v4h4V8"/><path d="M8 2.5c-.8.8-.8 1.7 0 2.5M12 2.5c-.8.8-.8 1.7 0 2.5M16 2.5c-.8.8-.8 1.7 0 2.5"/></svg></span><div><h4 data-en="Seal products that have a smell">สินค้าที่มีกลิ่น ต้องซีลปิดให้มิดชิด</h4><p data-en="Seal the packaging well so that no smell escapes from the box.">ซีลปิดบรรจุภัณฑ์ให้ดี เพื่อไม่ให้กลิ่นออกมานอกกล่อง</p></div></li>
+      </ul>
+      <p class="prep-warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg><span data-en="&lt;b&gt;Products that do not meet these requirements&lt;/b&gt; will be handed back for you to correct, because every step of the process affects the dose your products receive."><b>หากสินค้าไม่เป็นไปตามข้อกำหนด</b> ฝ่ายฉายรังสีแกมมาจะขอให้ลูกค้านำกลับไปแก้ไขก่อน เพราะทุกขั้นตอนล้วนมีผลต่อปริมาณรังสีที่สินค้าของลูกค้าจะได้รับ</span></p>
+    </div>
   </div>
 </section>
 
@@ -1048,7 +1074,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
       </details>
       <details>
         <summary><span data-en="What information should I prepare?">ต้องเตรียมข้อมูลอะไรบ้าง</span><i aria-hidden="true"></i></summary>
-        <div class="ans" data-en="Product type, quantity, size and weight per box, purpose of irradiation and required dose (if known), plus the service request form.">ชนิดสินค้า จำนวน ขนาดและน้ำหนักต่อกล่อง วัตถุประสงค์ของการฉาย และปริมาณรังสีที่ต้องการ (ถ้ามี) พร้อมแบบคำขอใช้บริการ</div>
+        <div class="ans" data-en="Product type, quantity, size and weight per box, purpose of irradiation and required dose (if known), plus the service request form: one form per box size. Pack the products as set out in the &lt;a href=&quot;#prepare&quot;&gt;packing requirements&lt;/a&gt;.">ชนิดสินค้า จำนวน ขนาดและน้ำหนักต่อกล่อง วัตถุประสงค์ของการฉาย และปริมาณรังสีที่ต้องการ (ถ้ามี) พร้อมใบคำขอรับบริการ 1 ใบต่อกล่อง 1 ขนาด และเตรียมกล่องตาม<a href="#prepare">ข้อกำหนดการเตรียมสินค้า</a></div>
       </details>
       <details>
         <summary><span data-en="How much does it cost?">ค่าบริการเท่าไร</span><i aria-hidden="true"></i></summary>
@@ -1517,7 +1543,7 @@ window.keepTogether = (function(){
     'ดอซิมิเตอร์', 'พาเลท', 'หน่วยงาน', 'กัมมันตรังสี', 'บรรจุภัณฑ์', 'จุลินทรีย์', 'กิโลเกรย์', 'กิโลกรัม',
     'เครื่องมือแพทย์', 'ปริมาณรังสี', 'ฉายรังสีแกมมา', 'การฉายรังสี', 'ฉายรังสี', 'รังสีแกมมา', 'ต้นกำเนิดรังสี',
     'โคบอลต์-60', 'ตกค้าง', 'ห้องฉาย', 'ตู้ฉาย', 'สินค้าเกษตร', 'ไหมไทย', 'เก็บรักษา', 'โรงเก็บ', 'แตกหน่อ',
-    'ใบรับรอง', 'ร้องขอ', 'ลูกค้า', 'ทั่วถึง', 'สนามบิน', 'การทำงาน', 'คำขอ', 'เอกสาร', 'นักศึกษา', 'นักวิจัย',
+    'ใบรับรอง', 'ร้องขอ', 'ข้อกำหนด', 'ใบคำขอ', 'ลูกฟูก', 'ชำรุด', 'ลูกค้า', 'ทั่วถึง', 'สนามบิน', 'การทำงาน', 'คำขอ', 'เอกสาร', 'นักศึกษา', 'นักวิจัย',
     'เครื่องสำรวจรังสี', 'เครื่องวัดรังสี', 'ประจำตัว', 'วัตถุประสงค์', 'ความปลอดภัย', 'ประเทศคู่ค้า', 'สหรัฐอเมริกา',
     'ซัลโมเนลลา', 'ตามชนิดงาน', 'แหล่งกำเนิดรังสี', 'แหล่งรังสี', 'ทุกด้าน', 'วัดได้จริง', 'สินค้าทั้งพาเลท', 'ช่องทางด้านล่าง', 'เมื่อลูกค้าร้องขอ', 'ปราศจากเชื้อ', 'รับส่งสินค้า', 'สินค้าอาหาร', 'อาหารสัตว์เลี้ยง', 'อาหารแปรรูป', 'ตัวอย่างงานวิจัย', 'งานวิจัย', 'เซริซิน', 'โปรตีน', 'นวัตกรรม',
     'วันหยุดราชการ', 'เทคโนธานี', 'ตำบลคลองห้า', 'อำเภอคลองหลวง', 'จังหวัดปทุมธานี 12120', 'ปทุมธานี',
